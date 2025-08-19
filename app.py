@@ -1,61 +1,199 @@
 from flask import Flask, request, jsonify
+from pymongo import MongoClient, ASCENDING, DESCENDING
+from pymongo.errors import DuplicateKeyError
 import hashlib
 import os
-from twilio.rest import Client
+from datetime import datetime, timezone
 from dotenv import load_dotenv
-from pymongo import MongoClient
 
-
-load_dotenv() 
-
-account_sid = os.getenv("TWILIO_ACCOUNT_SID")
-auth_token = os.getenv("TWILIO_AUTH_TOKEN")
-twilio_whatsapp = os.getenv("TWILIO_WHATSAPP_NUMBER")
-
-client = Client(account_sid, auth_token)
-
-def send_whatsapp_message(to, body):
-    message = client.messages.create(
-        from_=twilio_whatsapp, 
-        to=f"whatsapp:{to}",   
-        body=body
-    )
-    return message.sid
+load_dotenv()
 
 app = Flask(__name__)
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/")
+
+MONGO_URI = os.getenv("MONGODB_URI", "mongodb://localhost:27017/")
 client = MongoClient(MONGO_URI)
-db = client["twilio_chat"]
+db = client["ServiceDeckDB"]  
 messages = db["messages"]
+chats = db["chats"]  
+
+def create_indexes():
+    """Create required indexes on startup"""
+
+    print ("Start")
+
+    try:
+        # Chats collection indexes
+        chats.create_index(
+            [("channel", ASCENDING), ("userPhone", ASCENDING)], 
+            unique=True
+        )
+        chats.create_index([("lastUserTs", DESCENDING)])
+        
+        # Messages collection indexes
+        messages.create_index([("chatId", ASCENDING), ("createdAt", ASCENDING)])
+        messages.create_index([("providerMsgId", ASCENDING)], unique=True, sparse=True)
+        
+        print("MongoDB indexes created successfully")
+
+    except Exception as e:
+
+        print(f"Warning: Could not create indexes: {e}")
+
+def strip_whatsapp_prefix(phone_with_prefix):
+    """Remove 'whatsapp:' prefix from phone number"""
+    if phone_with_prefix.startswith("whatsapp:"):
+        return phone_with_prefix[9:]
+    return phone_with_prefix
+
+def now_utc():
+    """Get current UTC timestamp"""
+    return datetime.now(timezone.utc)
+
+def ensure_chat(user_phone_raw):
+    """Ensure a chat document exists for the user"""
+    user_phone = strip_whatsapp_prefix(user_phone_raw)
+    
+    # Try to find existing chat
+    chat = chats.find_one({
+        "channel": "whatsapp",
+        "userPhone": user_phone
+    })
+    
+    if chat:
+        # Update lastUserTs and updatedAt
+        chats.update_one(
+            {"_id": chat["_id"]},
+            {
+                "$set": {
+                    "lastUserTs": now_utc(),
+                    "updatedAt": now_utc()
+                }
+            }
+        )
+        return chat
+    else:
+        # Create new chat document
+        new_chat = {
+            "channel": "whatsapp",
+            "userPhone": user_phone,
+            "createdAt": now_utc(),
+            "updatedAt": now_utc(),
+            "lastUserTs": now_utc()
+        }
+        
+        result = chats.insert_one(new_chat)
+        new_chat["_id"] = result.inserted_id
+        return new_chat
 
 @app.route("/webhook", methods=["POST"])
 def webhook():
     data = request.form.to_dict()
-
-    chat_id = hashlib.sha256(data.get("From", "").encode()).hexdigest()[:16]
-
+    
+    # Extract message data
+    from_number = data.get("From", "")
+    to_number = data.get("To", "")
+    body = data.get("Body", "")
+    message_sid = data.get("MessageSid", "")
+    
+    # Ensure chat exists and get chat document
+    chat = ensure_chat(from_number)
+    chat_id = str(chat["_id"])
+    
+    # Create message document with proper structure
     message = {
-        "chat_id": chat_id,
-        "from": data.get("From"),
-        "to": data.get("To"),
-        "body": data.get("Body"),
-        "timestamp": data.get("Timestamp") or data.get("DateSent")
+        "chatId": chat_id,
+        "direction": "inbound",
+        "role": "user",
+        "body": body,
+        "providerMsgId": message_sid,  # Twilio MessageSid for duplicate prevention
+        "from": from_number,
+        "to": to_number,
+        "createdAt": now_utc(),
+        "meta": {
+            "rawTimestamp": data.get("Timestamp") or data.get("DateSent")
+        }
     }
+    
+    # Insert message (handle duplicates)
+    try:
+        messages.insert_one(message)
+        print(f"Message stored: {message_sid}")
+    except DuplicateKeyError:
+        print(f"Duplicate message (Twilio retry): {message_sid}")
+        # Message already exists, this is fine
+    
+    return jsonify({"status": "stored", "chat_id": chat_id}), 200
 
-    messages.insert_one(message)
+@app.route("/chat/<phone_number>", methods=["GET"])
+def get_chat(phone_number):
+    """Get chat messages for a specific phone number (E.164 format)"""
+    try:
+        # Find chat by phone number
+        chat = chats.find_one({
+            "channel": "whatsapp",
+            "userPhone": phone_number
+        })
+        
+        if not chat:
+            return jsonify({"error": "Chat not found"}), 404
+        
+        chat_id = str(chat["_id"])
+        
+        # Get messages for this chat, sorted by creation time
+        chat_messages = list(messages.find(
+            {"chatId": chat_id},
+            {"_id": 0}  # Exclude MongoDB _id
+        ).sort("createdAt", ASCENDING))
+        
+        # Convert ObjectId to string for JSON serialization
+        for message in chat_messages:
+            if "chatId" in message:
+                message["chatId"] = str(message["chatId"])
+        
+        return jsonify({
+            "chat_id": chat_id,
+            "user_phone": phone_number,
+            "channel": "whatsapp",
+            "message_count": len(chat_messages),
+            "messages": chat_messages
+        }), 200
+        
+    except Exception as e:
+        print(f"Error retrieving chat: {e}")
+        return jsonify({"error": str(e)}), 500
 
-    print("\n New Message:")
-    for k, v in message.items():
-        print(f"  {k}: {v}")
-
-    return jsonify({"status": "received", "chat_id": message["chat_id"]}), 200
-
-@app.route("/chat/<chat_id>", methods=["GET"])
-def get_chat(chat_id):
-    chat_messages = list(messages.find({"chat_id": chat_id}, {"_id": 0}))
-    return jsonify({"chat_id": chat_id, "messages": chat_messages}), 200
+@app.route("/chats", methods=["GET"])
+def list_chats():
+    """List all chats with basic info"""
+    try:
+        all_chats = list(chats.find(
+            {},
+            {
+                "_id": 1,
+                "userPhone": 1,
+                "lastUserTs": 1,
+                "createdAt": 1
+            }
+        ).sort("lastUserTs", DESCENDING))
+        
+        # Convert ObjectIds to strings and add message counts
+        for chat in all_chats:
+            chat["_id"] = str(chat["_id"])
+            chat["messageCount"] = messages.count_documents({"chatId": chat["_id"]})
+        
+        return jsonify({
+            "total_chats": len(all_chats),
+            "chats": all_chats
+        }), 200
+        
+    except Exception as e:
+        print(f"Error listing chats: {e}")
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
-    app.run(port=5000, debug=True)
+    # Create indexes on startup
+    create_indexes()
+
+    app.run(port=3000, debug=True)
 
