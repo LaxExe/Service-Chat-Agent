@@ -86,6 +86,31 @@ def ensure_chat(user_phone_raw):
         new_chat["_id"] = result.inserted_id
         return new_chat
 
+def store_bot_message(chat_id, bot_response, customer_phone):
+    """Store bot's outbound message in database"""
+    bot_message = {
+        "chatId": chat_id,
+        "direction": "outbound",     # Bot sending to customer
+        "role": "bot",               # Bot role
+        "body": bot_response,        # What bot actually sent
+        "providerMsgId": None,       # No Twilio ID for outbound
+        "from": "bot",               # Bot identifier
+        "to": customer_phone,        # Customer's phone
+        "createdAt": now_utc(),      # When bot sent it
+        "meta": {
+            "messageType": "bot_reply",
+            "storedAt": now_utc()
+        }
+    }
+    
+    try:
+        messages.insert_one(bot_message)
+        print(f"Bot message stored: {bot_response[:50]}...")
+        return True
+    except Exception as e:
+        print(f"Error storing bot message: {e}")
+        return False
+
 @app.route("/webhook", methods=["POST"])
 def webhook():
     data = request.form.to_dict()
@@ -123,7 +148,44 @@ def webhook():
         print(f"Duplicate message (Twilio retry): {message_sid}")
         # Message already exists, this is fine
     
+    # Generate and store bot reply 
+    user_phone = strip_whatsapp_prefix(from_number)
+    bot_response = f"Thanks for your message: '{body}'. How can I help you today?"
+    
+    # Store bot's reply in same chat
+    store_bot_message(chat_id, bot_response, user_phone)
+    
+    # TODO: Twilio send functionality
+    # send_whatsapp_reply(to_number, bot_response)
+    
     return jsonify({"status": "stored", "chat_id": chat_id}), 200
+
+@app.route("/bot/reply", methods=["POST"])
+def bot_reply():
+    """Endpoint for storing bot replies from external systems"""
+    try:
+        data = request.json
+        
+        if not data:
+            return jsonify({"error": "No data provided"}), 400
+        
+        chat_id = data.get("chat_id")
+        bot_response = data.get("message")
+        customer_phone = data.get("customer_phone")
+        
+        # Validate required fields
+        if not all([chat_id, bot_response, customer_phone]):
+            return jsonify({"error": "Missing required fields: chat_id, message, customer_phone"}), 400
+        
+        # Store bot message
+        if store_bot_message(chat_id, bot_response, customer_phone):
+            return jsonify({"status": "stored", "chat_id": chat_id}), 200
+        else:
+            return jsonify({"error": "Failed to store bot message"}), 500
+            
+    except Exception as e:
+        print(f"Error in bot reply endpoint: {e}")
+        return jsonify({"error": str(e)}), 500
 
 @app.route("/chat/<phone_number>", methods=["GET"])
 def get_chat(phone_number):
