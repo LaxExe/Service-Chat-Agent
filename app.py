@@ -191,9 +191,38 @@ def list_chats():
         print(f"Error listing chats: {e}")
         return jsonify({"error": str(e)}), 500
 
+@app.route("/chat/<chat_id>/messages", methods=["GET"])
+def get_chat_messages(chat_id):
+    """Get all messages for a specific chat ID"""
+    try:
+        chat_messages = messages.find(
+            {"chatId": chat_id},
+            {"_id": 0}
+        ).sort("createdAt", ASCENDING) 
+
+        message_list = []
+        for msg in chat_messages:
+
+            if "createdAt" in msg:
+                msg["createdAt"] = msg["createdAt"].isoformat()
+            if "meta" in msg and "rawTimestamp" in msg["meta"]:
+                msg["meta"]["rawTimestamp"] = str(msg["meta"]["rawTimestamp"])
+            message_list.append(msg)
+
+        return jsonify({
+            "success": True,
+            "chat_id": chat_id,
+            "messages": message_list
+        })
+
+    except Exception as e:
+        return jsonify({
+            "success": False,
+            "error": str(e)
+        }), 500
+
 if __name__ == "__main__":
-    # Create indexes on startup
     create_indexes()
 
-    app.run(port=3000, debug=True)
+    app.run(port=5000, debug=True)
 
