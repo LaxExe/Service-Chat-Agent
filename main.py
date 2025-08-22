@@ -1,17 +1,73 @@
 import json
+import os
+import PyPDF2
 from datetime import datetime
+from pathlib import Path
+from multiprocessing import Process
 from web_scraper import scrape_url, find_logos_and_links
 from url_ai_parse import company_name_logo
-import json
-
-
 from website_analyzer import analyze_complete_website
+from app import app
+import requests
+import time
+from chat_management import get_chat_dictionary
+from chat_response import create_message
+
+
+
+def run_flask():
+    app.run(host='0.0.0.0', port=5000)
+
+def start_background_server():
+    server = Process(target=run_flask)
+    server.daemon = True  # This ensures the process stops when the main program stops
+    server.start()
+    return server
+
+def read_additional_files(folder_path="Additional_Information"):
+    files = {}
+    
+    if not os.path.exists(folder_path):
+        return files
+    
+    folder = Path(folder_path)
+    
+    for file_path in folder.iterdir():
+        if file_path.is_file():
+            filename = file_path.name
+            
+            try:
+                if file_path.suffix.lower() in ['.txt', '.md', '.csv', '.json', '.xml', '.html']:
+                    with open(file_path, 'r', encoding='utf-8') as f:
+                        files[filename] = f.read()
+                
+                elif file_path.suffix.lower() == '.pdf':
+                    with open(file_path, 'rb') as f:
+                        reader = PyPDF2.PdfReader(f)
+                        text = ""
+                        for page in reader.pages:
+                            text += page.extract_text() + "\n"
+                        files[filename] = text.strip()
+                        
+            except:
+                files[filename] = ""
+    
+    return files
 
 def setup(url):
     website_info = analyze_complete_website(url)
+    additional_info = read_additional_files()
+    
+    filename = "Additional_Files"
+    with open(filename, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(additional_info, indent=2))
+
+    print(f"Additional Files saved {filename}")
+
+    
     return website_info
 
-def save_to_file(data, url):
+def save_to_file(data):
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     filename = f"website_analysis_{timestamp}.txt"
     
@@ -20,9 +76,46 @@ def save_to_file(data, url):
     
     print(f"Analysis saved to {filename}")
 
+AlreadySetUp = True  
+
+
 if __name__ == "__main__":
-    target_url = "https://nordik.com"
-    result = setup(target_url)
-    save_to_file(result, target_url)
-    print("Analysis complete!")
+    flask_process = start_background_server()
+
+    if AlreadySetUp == False:
+        target_url = "https://nordik.com"
+        result = setup(target_url)
+        save_to_file(result)
+        print("Analysis complete!")
+    else:
+        last_phone = None
+        print("Waiting for new messages...")
+        
+        try:
+            while True:
+                try:
+                    response = requests.get("http://localhost:5000/latest-phone")
+                    current_phone = response.json()["phone_number"]
+                    
+                    if current_phone and current_phone != last_phone:
+                        
+                        print(f"New message from: {current_phone}")
+                        phone_number = "+1234567890"  
+                        chat_dict = get_chat_dictionary(phone_number)
+                        last_phone = current_phone
+
+                        create_message(phone_number, chat_dict)
+                    
+                    time.sleep(1)
+                    
+                except requests.exceptions.RequestException:
+                    time.sleep(2)
+
+                    
+                    
+        except KeyboardInterrupt:
+            print("\ndisconnection")
+            flask_process.terminate()
+            flask_process.join()
+
 
