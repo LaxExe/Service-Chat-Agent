@@ -13,14 +13,12 @@ import time
 from chat_management import get_chat_dictionary
 from chat_response import create_message
 
-
-
 def run_flask():
     app.run(host='0.0.0.0', port=5000)
 
 def start_background_server():
     server = Process(target=run_flask)
-    server.daemon = True  # This ensures the process stops when the main program stops
+    server.daemon = True
     server.start()
     return server
 
@@ -64,7 +62,6 @@ def setup(url):
 
     print(f"Additional Files saved {filename}")
 
-    
     return website_info
 
 def save_to_file(data):
@@ -78,7 +75,6 @@ def save_to_file(data):
 
 AlreadySetUp = True  
 
-
 if __name__ == "__main__":
     flask_process = start_background_server()
 
@@ -88,34 +84,49 @@ if __name__ == "__main__":
         save_to_file(result)
         print("Analysis complete!")
     else:
-        last_phone = None
+        processed_phones = {}  # Track message count per phone
         print("Waiting for new messages...")
         
         try:
             while True:
                 try:
+                    # Get current phone and check if there are new messages
                     response = requests.get("http://localhost:5000/latest-phone")
                     current_phone = response.json()["phone_number"]
                     
-                    if current_phone and current_phone != last_phone:
+                    if current_phone:
+                        # Get current chat to check message count
+                        chat_dict = get_chat_dictionary(current_phone)
                         
-                        print(f"New message from: {current_phone}")
-                        phone_number = "+1234567890"  
-                        chat_dict = get_chat_dictionary(phone_number)
-                        last_phone = current_phone
-
-                        create_message(phone_number, chat_dict)
-                    
+                        if chat_dict:
+                            current_msg_count = chat_dict.get('message_count', 0)
+                            last_processed_count = processed_phones.get(current_phone, 0)
+                            
+                            # Only process if there are new messages
+                            if current_msg_count > last_processed_count:
+                                print(f"New message(s) from {current_phone} (count: {current_msg_count})")
+                                
+                                # Process the chat with AI
+                                success = create_message(current_phone, chat_dict)
+                                
+                                if success:
+                                    print(f"AI response sent successfully to {current_phone}")
+                                else:
+                                    print(f"Failed to send AI response to {current_phone}")
+                                
+                                # Update processed count regardless of success
+                                processed_phones[current_phone] = current_msg_count
+                        
                     time.sleep(1)
                     
-                except requests.exceptions.RequestException:
+                except requests.exceptions.RequestException as e:
+                    print(f"Request error: {e}")
                     time.sleep(2)
-
-                    
+                except Exception as e:
+                    print(f"Error processing message: {e}")
+                    time.sleep(1)
                     
         except KeyboardInterrupt:
-            print("\ndisconnection")
+            print("\nDisconnection")
             flask_process.terminate()
             flask_process.join()
-
-

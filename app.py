@@ -1,4 +1,5 @@
 import os
+import uuid
 from datetime import datetime, timezone
 from dotenv import load_dotenv
 from flask import Flask, request, jsonify, current_app
@@ -35,12 +36,24 @@ def create_indexes():
         
         # Messages collection indexes
         messages.create_index([("chatId", ASCENDING), ("createdAt", ASCENDING)])
-        messages.create_index([("providerMsgId", ASCENDING)], unique=True, sparse=True)
+        
+        # Drop the problematic index first if it exists
+        try:
+            messages.drop_index([("providerMsgId", ASCENDING)])
+            print("Dropped old providerMsgId index")
+        except:
+            pass  # Index might not exist
+        
+        # Create new index that only applies to non-null providerMsgId values
+        messages.create_index(
+            [("providerMsgId", ASCENDING)], 
+            unique=True, 
+            partialFilterExpression={"providerMsgId": {"$ne": None}}
+        )
         
         print("MongoDB indexes created successfully")
 
     except Exception as e:
-
         print(f"Warning: Could not create indexes: {e}")
 
 @app.route("/latest-phones", methods=["GET"])
@@ -97,20 +110,21 @@ def ensure_chat(user_phone_raw):
         new_chat["_id"] = result.inserted_id
         return new_chat
 
-def store_bot_message(chat_id, bot_response, customer_phone):
+def store_bot_message(chat_id, bot_response, customer_phone, twilio_message_sid=None):
     """Store bot's outbound message in database"""
     bot_message = {
         "chatId": chat_id,
         "direction": "outbound",     # Bot sending to customer
         "role": "bot",               # Bot role
         "body": bot_response,        # What bot actually sent
-        "providerMsgId": None,       # No Twilio ID for outbound
+        "providerMsgId": twilio_message_sid or f"bot_{uuid.uuid4().hex}",  # Use Twilio SID if available
         "from": "bot",               # Bot identifier
         "to": customer_phone,        # Customer's phone
         "createdAt": now_utc(),      # When bot sent it
         "meta": {
             "messageType": "bot_reply",
-            "storedAt": now_utc()
+            "storedAt": now_utc(),
+            "twilioSid": twilio_message_sid
         }
     }
     
@@ -122,12 +136,22 @@ def store_bot_message(chat_id, bot_response, customer_phone):
         print(f"Error storing bot message: {e}")
         return False
 
+def message_already_processed(message_sid):
+    """Check if we've already processed this message"""
+    return messages.find_one({"providerMsgId": message_sid}) is not None
+
 @app.route("/webhook", methods=["POST"])
 def webhook():
    global latest_phone_number
    
    data = request.form.to_dict()
    from_number = data.get("From", "")
+   message_sid = data.get("MessageSid", "")
+   
+   # Check if we've already processed this message (Twilio retry)
+   if message_already_processed(message_sid):
+       print(f"Message already processed: {message_sid}")
+       return jsonify({"status": "already_processed", "message_sid": message_sid}), 200
    
    # Store the latest sender number globally
    latest_phone_number = strip_whatsapp_prefix(from_number)
@@ -136,7 +160,6 @@ def webhook():
    # Extract message data
    to_number = data.get("To", "")
    body = data.get("Body", "")
-   message_sid = data.get("MessageSid", "")
    
    # Ensure chat exists and get chat document
    chat = ensure_chat(from_number)
@@ -163,19 +186,24 @@ def webhook():
        print(f"Message stored: {message_sid}")
    except DuplicateKeyError:
        print(f"Duplicate message (Twilio retry): {message_sid}")
-       # Message already exists, this is fine
+       return jsonify({"status": "duplicate", "message_sid": message_sid}), 200
    
-   # Generate and store bot reply 
+   # Store a placeholder bot message that will be replaced by AI
    user_phone = strip_whatsapp_prefix(from_number)
-   bot_response = f"Thanks for your message: '{body}'. How can I help you today?"
+   placeholder_response = f"Thanks for your message: '{body}'. How can I help you today?"
    
-   # Store bot's reply in same chat
-   store_bot_message(chat_id, bot_response, user_phone)
+   # Store placeholder with special marker
+   placeholder_id = f"placeholder_{uuid.uuid4().hex}"
+   store_bot_message(chat_id, placeholder_response, user_phone, placeholder_id)
    
-   # TODO: Twilio send functionality
-   # send_whatsapp_reply(to_number, bot_response)
+   print(f"New message from {latest_phone_number}: {body}")
+   print(f"Placeholder response stored with ID: {placeholder_id}")
    
-   return jsonify({"status": "stored", "chat_id": chat_id}), 200
+   return jsonify({
+       "status": "stored", 
+       "chat_id": chat_id,
+       "placeholder_id": placeholder_id
+   }), 200
 
 @app.route("/latest-phone", methods=["GET"])
 def get_latest_phone():
@@ -206,7 +234,7 @@ def send_whatsapp_message(to_phone, message_body):
        
        if not all([account_sid, auth_token, twilio_phone]):
            print("Error: Missing Twilio credentials in environment variables")
-           return False
+           return False, None
        
        client = Client(account_sid, auth_token)
        
@@ -222,15 +250,65 @@ def send_whatsapp_message(to_phone, message_body):
        )
        
        print(f"WhatsApp message sent successfully. SID: {message.sid}")
-       return True
+       return True, message.sid
        
    except Exception as e:
        print(f"Error sending WhatsApp message: {e}")
-       return False
+       return False, None
+
+@app.route("/bot/send", methods=["POST"])
+def bot_send_message():
+    """Endpoint for sending bot messages and storing them properly"""
+    try:
+        data = request.json
+        
+        if not data:
+            return jsonify({"error": "No data provided"}), 400
+        
+        chat_id = data.get("chat_id")
+        bot_response = data.get("message")
+        customer_phone = data.get("customer_phone")
+        replace_placeholder = data.get("replace_placeholder", False)
+        
+        # Validate required fields
+        if not all([chat_id, bot_response, customer_phone]):
+            return jsonify({"error": "Missing required fields: chat_id, message, customer_phone"}), 400
+        
+        # If replacing placeholder, find and delete the most recent placeholder message
+        if replace_placeholder:
+            placeholder_deleted = messages.delete_one({
+                "chatId": chat_id,
+                "direction": "outbound",
+                "role": "bot",
+                "providerMsgId": {"$regex": "^placeholder_"}
+            })
+            if placeholder_deleted.deleted_count > 0:
+                print(f"Replaced placeholder message in chat {chat_id}")
+        
+        # Send message via Twilio first
+        success, twilio_sid = send_whatsapp_message(customer_phone, bot_response)
+        
+        if success:
+            # Store the message with Twilio SID
+            if store_bot_message(chat_id, bot_response, customer_phone.replace('whatsapp:', ''), twilio_sid):
+                return jsonify({
+                    "status": "sent_and_stored", 
+                    "chat_id": chat_id,
+                    "twilio_sid": twilio_sid,
+                    "replaced_placeholder": replace_placeholder
+                }), 200
+            else:
+                return jsonify({"error": "Message sent but failed to store in database"}), 500
+        else:
+            return jsonify({"error": "Failed to send message via Twilio"}), 500
+            
+    except Exception as e:
+        print(f"Error in bot send endpoint: {e}")
+        return jsonify({"error": str(e)}), 500
 
 @app.route("/bot/reply", methods=["POST"])
 def bot_reply():
-    """Endpoint for storing bot replies from external systems"""
+    """Endpoint for storing bot replies from external systems (DEPRECATED - use /bot/send)"""
     try:
         data = request.json
         
@@ -353,5 +431,4 @@ def get_chat_messages(chat_id):
 
 if __name__ == "__main__":
     create_indexes()
-    app.run(port=5000, debug=False)
-
+    app.run(port=5000)
