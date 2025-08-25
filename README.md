@@ -2,7 +2,7 @@
 
 A Flask application that handles WhatsApp messages via Twilio webhooks and stores them in MongoDB Atlas.
 
-## 🚀 Features
+## Features
 
 - **WhatsApp Webhook**: Receives messages from Twilio
 - **MongoDB Storage**: Stores chats and messages in ServiceDeckDB
@@ -10,7 +10,7 @@ A Flask application that handles WhatsApp messages via Twilio webhooks and store
 - **Duplicate Prevention**: Handles Twilio retries gracefully
 - **REST API**: Retrieve chat history and manage conversations
 
-## 🗄️ Database Design
+## Database Design
 
 ### Collections
 
@@ -24,7 +24,7 @@ A Flask application that handles WhatsApp messages via Twilio webhooks and store
 - **Unique Sparse Index**: `{ providerMsgId: 1 }`
 - **Fields**: chatId, direction, role, body, providerMsgId, from, to, createdAt, meta
 
-## 🔧 Environment Variables
+## Environment Variables
 
 Create a `.env` file with:
 
@@ -38,7 +38,7 @@ TWILIO_AUTH_TOKEN=your_twilio_auth_token_here
 TWILIO_WHATSAPP_NUMBER=whatsapp:+1234567890
 ```
 
-## 📦 Installation
+## Installation
 
 1. Install dependencies:
 ```bash
@@ -51,7 +51,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-## 🌐 API Endpoints
+## API Endpoints
 
 ### POST `/webhook`
 - **Purpose**: Twilio webhook for incoming WhatsApp messages
@@ -71,7 +71,7 @@ python app.py
 - **Purpose**: Health check endpoint
 - **Response**: MongoDB connection status
 
-## 🔄 How It Works
+## How It Works
 
 1. **Webhook Reception**: Twilio sends WhatsApp message to `/webhook`
 2. **Chat Management**: System ensures chat document exists for user
@@ -79,32 +79,3 @@ python app.py
 4. **Duplicate Handling**: Prevents duplicate messages from retries
 5. **Canned Reply**: Optional outbound message stored (not sent)
 
-## 📱 Example Usage
-
-### Send a WhatsApp message to trigger webhook:
-```bash
-curl -X POST http://localhost:5000/webhook \
-  -d "From=whatsapp:+1234567890" \
-  -d "To=whatsapp:+0987654321" \
-  -d "Body=Hello World" \
-  -d "MessageSid=MSG123456789"
-```
-
-### Retrieve chat history:
-```bash
-curl http://localhost:5000/chat/+1234567890
-```
-
-## 🛡️ Error Handling
-
-- **Duplicate Messages**: Gracefully handles Twilio retries
-- **MongoDB Connection**: Health check endpoint monitors connectivity
-- **Input Validation**: Proper error responses for invalid requests
-- **Logging**: Comprehensive console logging for debugging
-
-## 🔍 Monitoring
-
-- **Startup**: Index creation and connection status
-- **Webhooks**: Incoming message processing
-- **Database**: Chat and message operations
-- **Health**: MongoDB connection monitoring
