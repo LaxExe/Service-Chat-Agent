@@ -9,7 +9,7 @@ import re
 load_dotenv()
 
 def get_ai_client():
-    """Get SambaNova AI client if API key is available."""
+    """Get SambaNova AI client"""
     api_key = os.getenv("OPENAI_API_KEY")
     if api_key:
         return OpenAI(
@@ -299,6 +299,148 @@ def clean_component_name(component: str) -> str:
     
     return cleaned or "unknown_component"
 
+def ai_consolidate_components(components: List[str]) -> Dict[str, List[str]]:
+    """Use AI to group components into logical categories."""
+    
+    consolidation_prompt = f"""
+    You are an expert business analyst. Analyze these {len(components)} information components from a business website and group them into 8-12 logical categories that would be useful for customer service.
+
+    Components to group: {components}
+
+    Consider:
+    - Which components are related and should be together?
+    - What categories would customers naturally look for?
+    - How should information be organized for easy access?
+    - What makes sense for a customer service chatbot?
+
+    Return ONLY a JSON object like this:
+    {{
+        "company_information": ["about_us", "our_story", "company_history"],
+        "services": ["service", "installation", "maintenance"],
+        "products": ["windows", "doors", "revocell"],
+        "pricing": ["costs", "quotes", "payment_plans"],
+        "locations": ["offices", "addresses", "contact_info"],
+        "warranty_support": ["warranty", "customer_service", "faq"],
+        "energy_efficiency": ["energy_star", "environmental"],
+        "reviews": ["testimonials", "awards", "feedback"]
+    }}
+
+    Make categories that are intuitive and useful for customers.
+    Use clear, descriptive category names.
+    """
+    
+    try:
+        # Get AI response
+        ai_response = get_ai_client().chat.completions.create(
+            model="Meta-Llama-3.1-8B-Instruct",
+            messages=[{"role": "user", "content": consolidation_prompt}]
+        )
+        
+        result = ai_response.choices[0].message.content.strip()
+        
+        # Clean the response and extract JSON
+        if '```json' in result:
+            json_start = result.find('```json') + 7
+            json_end = result.find('```', json_start)
+            if json_end != -1:
+                result = result[json_start:json_end].strip()
+            else:
+                result = result[json_start:].strip()
+        
+        # Clean invalid control characters
+        result = re.sub(r'[\x00-\x1f\x7f-\x9f]', '', result)
+        
+        # Parse the AI response
+        groupings = json.loads(result)
+        print(f"AI consolidation successful! Created {len(groupings)} logical categories")
+        return groupings
+        
+    except Exception as e:
+        print(f"AI consolidation failed: {e}")
+        print("Using fallback consolidation...")
+        return fallback_consolidation(components)
+
+def fallback_consolidation(components: List[str]) -> Dict[str, List[str]]:
+    """Fallback consolidation using keyword-based grouping."""
+    
+    fallback_groups = {
+        "company_information": [],
+        "services": [],
+        "products": [],
+        "pricing": [],
+        "locations": [],
+        "warranty_support": [],
+        "energy_efficiency": [],
+        "reviews": []
+    }
+    
+    # Simple keyword matching as fallback
+    for component in components:
+        component_lower = component.lower()
+        
+        if any(word in component_lower for word in ["about", "story", "history", "goal", "value", "integrity"]):
+            fallback_groups["company_information"].append(component)
+        elif any(word in component_lower for word in ["service", "installation", "maintenance", "repair"]):
+            fallback_groups["services"].append(component)
+        elif any(word in component_lower for word in ["product", "window", "door", "revocell"]):
+            fallback_groups["products"].append(component)
+        elif any(word in component_lower for word in ["price", "cost", "quote", "payment", "deal"]):
+            fallback_groups["pricing"].append(component)
+        elif any(word in component_lower for word in ["location", "office", "address", "contact"]):
+            fallback_groups["locations"].append(component)
+        elif any(word in component_lower for word in ["warranty", "support", "faq", "help"]):
+            fallback_groups["warranty_support"].append(component)
+        elif any(word in component_lower for word in ["energy", "star", "environmental"]):
+            fallback_groups["energy_efficiency"].append(component)
+        elif any(word in component_lower for word in ["review", "testimonial", "award", "feedback"]):
+            fallback_groups["reviews"].append(component)
+        else:
+            # Default to company information
+            fallback_groups["company_information"].append(component)
+    
+    # Remove empty groups
+    return {k: v for k, v in fallback_groups.items() if v}
+
+def merge_component_data(component_group: Dict[str, List[str]], comprehensive_data: Dict) -> Dict:
+    """Merge data from multiple related components into one comprehensive package."""
+    
+    category_name = component_group["category"]
+    component_names = component_group["components"]
+    
+    # Create the structure that manager.py expects
+    merged_data = {
+        "name": f"{category_name}.json",
+        "location": f"file_{len(comprehensive_data['components']):03d}_{category_name.lower().replace(' ', '_')}",
+        "description": f"Contains comprehensive {category_name} information from {len(component_names)} components",
+        # Keep the detailed data for internal use
+        "category": category_name,
+        "summary": f"Comprehensive {category_name} information",
+        "all_components": component_names,
+        "combined_data": {},
+        "total_pages_analyzed": 0,
+        "pages_with_data": set()
+    }
+    
+    # Merge data from all related components
+    for component_name in component_names:
+        if component_name in comprehensive_data["components"]:
+            component_data = comprehensive_data["components"][component_name]
+            
+            # Add component data to merged package
+            merged_data["combined_data"][component_name] = component_data
+            
+            # Track page information
+            merged_data["total_pages_analyzed"] += component_data["total_pages_contributing"]
+            
+            # Add pages where this component was found
+            for page_data in component_data["all_extracted_data"]:
+                merged_data["pages_with_data"].add(page_data["page_number"])
+    
+    # Convert set to list for JSON serialization
+    merged_data["pages_with_data"] = list(merged_data["pages_with_data"])
+    
+    return merged_data
+
 def split_text_by_pages(text: str, split_at_pages: List[int] = None) -> List[str]:
     """Split text at page boundaries to preserve context."""
     # Look for page identifiers like "ADDITIONAL PAGE 1:", "ADDITIONAL PAGE 2:", etc.
@@ -339,7 +481,7 @@ def split_text_by_pages(text: str, split_at_pages: List[int] = None) -> List[str
     print(f"Created {len(chunks)} text chunks")
     return chunks
 
-def build_comprehensive_json_from_pages(text_chunks: List[str], output_dir: str = "comprehensive_packages") -> Dict[str, str]:
+def build_comprehensive_json_from_pages(text_chunks: List[str], output_dir: str = "Memories") -> Dict[str, str]:
     """Build comprehensive JSON with all component data, updated after each page."""
     os.makedirs(output_dir, exist_ok=True)
     
@@ -397,41 +539,52 @@ def build_comprehensive_json_from_pages(text_chunks: List[str], output_dir: str 
         
         print(f"  Updated comprehensive_components.json with page {i+1} data")
     
-    # Now use the comprehensive JSON to create component packages
-    print(f"\n--- Creating Component Packages from Comprehensive JSON ---")
+    # AI consolidation to group related components into logical categories
+    print(f"\n--- AI Consolidation: Grouping {len(comprehensive_json['components'])} Components into Logical Categories ---")
+    
+    # Get all component names
+    all_components = list(comprehensive_json["components"].keys())
+    
+    # AI to consolidate components into logical groups
+    consolidated_groups = ai_consolidate_components(all_components)
+    
+    print(f"AI consolidation created {len(consolidated_groups)} logical categories:")
+    for category, components in consolidated_groups.items():
+        print(f"  {category}: {len(components)} components")
+    
+    # Create consolidated JSON packages
+    print(f"\n Creating Consolidated Component Packages")
     created_files = {}
     
-    for component_name, component_data in comprehensive_json["components"].items():
-        # Create a clean package with only useful information
-        package_data = {
-            "component": component_name,
-            "summary": f"Comprehensive {component_name} information from {component_data['total_pages_contributing']} pages",
-            "all_page_data": component_data["all_extracted_data"],
-            "total_pages_analyzed": component_data["total_pages_contributing"],
-            "pages_with_data": [data["page_number"] for data in component_data["all_extracted_data"]],
-            "first_discovered_in_page": component_data["first_discovered_in_page"],
-            "last_updated_in_page": component_data["last_updated_in_page"]
+    for category_name, component_names in consolidated_groups.items():
+        # Create component group structure
+        component_group = {
+            "category": category_name,
+            "components": component_names
         }
         
-        # Create filename for this component
-        filename = f"{clean_component_name(component_name)}.json"
+        # Merge data from all related components
+        merged_data = merge_component_data(component_group, comprehensive_json)
+        
+        # Create filename for this category
+        filename = f"{clean_component_name(category_name)}.json"
         filepath = os.path.join(output_dir, filename)
         
-        # Save component package to JSON file
+        # Save consolidated package to JSON file
         with open(filepath, 'w', encoding='utf-8') as f:
-            json.dump(package_data, f, indent=2, ensure_ascii=False)
+            json.dump(merged_data, f, indent=2, ensure_ascii=False)
         
-        created_files[component_name] = filepath
-        print(f"Created: {filename} (data from {component_data['total_pages_contributing']} pages)")
+        created_files[category_name] = filepath
+        print(f"Created: {filename} (merged {len(component_names)} components from {merged_data['total_pages_analyzed']} pages)")
     
     # Add comprehensive JSON to created files
     created_files["comprehensive"] = comprehensive_filepath
     
-    print(f"\nCreated {len(created_files)-1} component packages from comprehensive JSON!")
+    print(f"\nCreated {len(created_files)-1} consolidated packages from {len(all_components)} original components!")
     return created_files
 
 def analyze_file_by_pages(file_path: str, split_at_pages: List[int] = None, 
-                         output_dir: str = "page_based_analysis") -> str:
+                         output_dir: str = "Memories") -> str:
     """Analyze a text file by splitting at page boundaries and building JSON iteratively."""
     print(f"Starting page-based analysis of: {file_path}")
     
@@ -452,7 +605,7 @@ def analyze_file_by_pages(file_path: str, split_at_pages: List[int] = None,
     print(f"Building JSON iteratively from {len(text_chunks)} chunks...")
     return build_comprehensive_json_from_pages(text_chunks, output_dir)
 
-def analyze_file(file_path: str, output_dir: str = "json_packages") -> Dict[str, str]:
+def analyze_file(file_path: str, output_dir: str = "Memories") -> Dict[str, str]:
     """Analyze a text file and create JSON packages."""
     print(f"Analyzing file: {file_path}")
     
@@ -465,7 +618,7 @@ def analyze_file(file_path: str, output_dir: str = "json_packages") -> Dict[str,
     # Process the text and create JSON packages
     return create_json_packages(text, output_dir)
 
-def create_json_packages(text: str, output_dir: str = "json_packages") -> Dict[str, str]:
+def create_json_packages(text: str, output_dir: str = "Memories") -> Dict[str, str]:
     """Create separate JSON files for each discovered component."""
     # Create output directory if it doesn't exist
     os.makedirs(output_dir, exist_ok=True)
