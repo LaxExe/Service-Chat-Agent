@@ -14,6 +14,7 @@ import time
 from chat_management import get_chat_dictionary
 from chat_response import create_message
 from memory_creation import analyze_file_by_pages
+from manager import create_master_json
 
 def run_flask():
     app.run(host='0.0.0.0', port=5000)
@@ -75,13 +76,16 @@ def save_to_file(data):
     
     print(f"Analysis saved to {filename}")
 
-AlreadySetUp = False  
+NotAlreadySetUp = False  
 
 if __name__ == "__main__":
     flask_process = start_background_server()
 
-    if AlreadySetUp == True:
-        target_url = "https://nordik.com"
+    create_master_json("Memories", "Master_Json.json")
+
+
+    if NotAlreadySetUp == True:
+        target_url = "https://oakvillewindows.net"
         result = setup(target_url)
         save_to_file(result)
         print("Analysis complete!")
@@ -98,6 +102,9 @@ if __name__ == "__main__":
                 
                 print(f"Memory creation complete! Packages saved to {output_dir}/")
                 print(f"Created packages: {list(memory_result.keys())}")
+
+                
+
             else:
                 print("No website analysis files found for memory creation")
         except Exception as e:
