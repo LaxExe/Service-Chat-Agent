@@ -4,17 +4,44 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Database connection
 MONGO_URI = os.getenv("MONGODB_URI", "mongodb://localhost:27017/")
 client = MongoClient(MONGO_URI)
 db = client["ServiceDeckDB"]  
 messages = db["messages"]
 chats = db["chats"]
 
-def get_chat_dictionary(phone_number):
-    """Extract entire chat history for a phone number and return as dictionary"""
+def send_whatsapp_message(to_phone, message_body):
     try:
+        from twilio.rest import Client
+        
+        account_sid = os.getenv('TWILIO_ACCOUNT_SID')
+        auth_token = os.getenv('TWILIO_AUTH_TOKEN')
+        twilio_phone = os.getenv('TWILIO_WHATSAPP_NUMBER')
+        
+        if not all([account_sid, auth_token, twilio_phone]):
+            print("Error: Missing Twilio credentials in environment variables")
+            return False, None
+        
+        client = Client(account_sid, auth_token)
+        
+        if not to_phone.startswith('whatsapp:'):
+            to_phone = f'whatsapp:{to_phone}'
+        
+        message = client.messages.create(
+            body=message_body,
+            from_=twilio_phone,
+            to=to_phone
+        )
+        
+        print(f"WhatsApp message sent successfully. SID: {message.sid}")
+        return True, message.sid
+        
+    except Exception as e:
+        print(f"Error sending WhatsApp message: {e}")
+        return False, None
 
+def get_chat_dictionary(phone_number):
+    try:
         chat = chats.find_one({
             "channel": "whatsapp",
             "userPhone": phone_number
@@ -24,26 +51,18 @@ def get_chat_dictionary(phone_number):
             return None
         
         chat_id = str(chat["_id"])
-        
 
         chat_messages = list(messages.find(
             {"chatId": chat_id},
             {"_id": 0} 
         ).sort("createdAt", ASCENDING))
         
- 
         chat_dictionary = {
             "phone_number": phone_number,
             "chat_id": chat_id,
             "message_count": len(chat_messages),
             "messages": chat_messages
         }
-
-        print(f"Chat for {phone_number}:")
-        print(f"Total messages: {chat_dictionary['message_count']}")
-        for message in chat_dictionary['messages']:
-            print(f"[{message['direction']}] {message['role']}: {message['body']}")
-
         
         return chat_dictionary
         

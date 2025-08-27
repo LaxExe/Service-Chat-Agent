@@ -19,7 +19,6 @@ Message_based_of_history = """ You will be given a chat history in JSON format. 
 IMPORTANT: Keep your response under 200 characters as this will be sent via WhatsApp. Be concise and helpful. Focus on addressing the customer's most recent message while being aware of the conversation context. """
 
 def serialize_datetime(obj):
-    """Convert datetime objects to ISO format strings for JSON serialization"""
     if isinstance(obj, datetime):
         return obj.isoformat()
     elif isinstance(obj, dict):
@@ -29,8 +28,11 @@ def serialize_datetime(obj):
     return obj
 
 def make_message(chat_history):
-    # Serialize datetime objects before converting to JSON
     serialized_history = serialize_datetime(chat_history)
+    
+    print(f"Sending to AI: {len(serialized_history.get('messages', []))} messages")
+    if serialized_history.get('messages'):
+        print(f"Last message in history: {serialized_history['messages'][-1].get('body', 'No body')}")
     
     message = client.chat.completions.create(
             model="Meta-Llama-3.1-8B-Instruct",
@@ -42,57 +44,42 @@ def make_message(chat_history):
             ]
         )
     
-    message = message.choices[0].message.content.strip()
-    return message
+    ai_response = message.choices[0].message.content.strip()
+    print(f"AI generated: {ai_response}")
+    return ai_response
 
 def create_message(phone_number, chat_history):
-    """Create and send a message to the user based on chat history."""
     try:
-        # Generate AI response
+        print(f"Processing {len(chat_history.get('messages', []))} messages for {phone_number}")
+        if chat_history.get('messages'):
+            latest_msg = chat_history['messages'][-1]
+            print(f"Latest message: {latest_msg.get('body', 'No body')}")
+        
         ai_response = make_message(chat_history)
         
-        # Truncate message if it's too long for WhatsApp (1600 char limit)
-        max_length = 1500  # Leave some buffer
+        max_length = 1500
         if len(ai_response) > max_length:
             ai_response = ai_response[:max_length] + "..."
             print(f"Message truncated to {max_length} characters")
         
-        # Prepare data for the API call
-        chat_id = chat_history.get('chat_id')
-        
-        # Make sure phone number has whatsapp: prefix for sending
         if not phone_number.startswith('whatsapp:'):
             whatsapp_phone = f'whatsapp:{phone_number}'
         else:
             whatsapp_phone = phone_number
         
-        # Call the Flask API to send and store the message, replacing the placeholder
-        api_url = "http://localhost:5000/bot/send"
-        payload = {
-            "chat_id": chat_id,
-            "message": ai_response,
-            "customer_phone": whatsapp_phone,
-            "replace_placeholder": True  # This will replace the default message
-        }
+        # Use the send_whatsapp_message function directly
+        from chat_management import send_whatsapp_message
+        success, twilio_sid = send_whatsapp_message(whatsapp_phone, ai_response)
         
-        response = requests.post(api_url, json=payload)
-        
-        if response.status_code == 200:
-            result = response.json()
-            print(f"AI message sent and stored successfully to {phone_number}")
+        if success:
+            print(f"AI message sent successfully to {phone_number}")
             print(f"Message: {ai_response[:50]}...")
-            print(f"Twilio SID: {result.get('twilio_sid', 'N/A')}")
-            if result.get('replaced_placeholder'):
-                print("✅ Replaced placeholder message with AI response")
+            print(f"Twilio SID: {twilio_sid}")
             return True
         else:
-            print(f"Failed to send message. Status: {response.status_code}")
-            print(f"Error: {response.text}")
+            print(f"Failed to send message to {phone_number}")
             return False
         
-    except requests.exceptions.RequestException as e:
-        print(f"Network error in create_message: {e}")
-        return False
     except Exception as e:
         print(f"Error in create_message: {e}")
         return False

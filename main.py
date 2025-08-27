@@ -1,3 +1,4 @@
+
 import json
 import os
 import PyPDF2
@@ -79,22 +80,19 @@ AlreadySetUp = False
 if __name__ == "__main__":
     flask_process = start_background_server()
 
-    if AlreadySetUp == False:
+    if AlreadySetUp == True:
         target_url = "https://nordik.com"
         result = setup(target_url)
         save_to_file(result)
         print("Analysis complete!")
         
-        # Step 3: Memory Creation - Process scraped text into JSON packages
         print("Starting memory creation")
         try:
-            # Find the most recent website analysis file
             analysis_files = [f for f in os.listdir('.') if f.startswith('website_analysis_') and f.endswith('.txt')]
             if analysis_files:
-                latest_file = max(analysis_files)  # Get most recent file
+                latest_file = max(analysis_files)
                 print(f"Processing {latest_file} for memory creation...")
                 
-                # Create memory packages using page-based analysis
                 output_dir = "Memories"  
                 memory_result = analyze_file_by_pages(latest_file, output_dir=output_dir)
                 
@@ -105,48 +103,10 @@ if __name__ == "__main__":
         except Exception as e:
             print(f"Memory creation failed: {e}")
     else:
-        processed_phones = {}  # Track message count per phone
-        print("Waiting for new messages...")
-        
+        print("WhatsApp bot is running. Messages will be handled via webhook.")
         try:
             while True:
-                try:
-                    # Get current phone and check if there are new messages
-                    response = requests.get("http://localhost:5000/latest-phone")
-                    current_phone = response.json()["phone_number"]
-                    
-                    if current_phone:
-                        # Get current chat to check message count
-                        chat_dict = get_chat_dictionary(current_phone)
-                        
-                        if chat_dict:
-                            current_msg_count = chat_dict.get('message_count', 0)
-                            last_processed_count = processed_phones.get(current_phone, 0)
-                            
-                            # Only process if there are new messages
-                            if current_msg_count > last_processed_count:
-                                print(f"New message(s) from {current_phone} (count: {current_msg_count})")
-                                
-                                # Process the chat with AI
-                                success = create_message(current_phone, chat_dict)
-                                
-                                if success:
-                                    print(f"AI response sent successfully to {current_phone}")
-                                else:
-                                    print(f"Failed to send AI response to {current_phone}")
-                                
-                                # Update processed count regardless of success
-                                processed_phones[current_phone] = current_msg_count
-                        
-                    time.sleep(1)
-                    
-                except requests.exceptions.RequestException as e:
-                    print(f"Request error: {e}")
-                    time.sleep(2)
-                except Exception as e:
-                    print(f"Error processing message: {e}")
-                    time.sleep(1)
-                    
+                time.sleep(60)  # Just keep the process alive
         except KeyboardInterrupt:
             print("\nDisconnection")
             flask_process.terminate()
