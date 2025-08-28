@@ -1,33 +1,44 @@
 {
   "name": "energy_efficiency.json",
-  "location": "file_072_energy_efficiency",
-  "description": "Contains comprehensive energy_efficiency information from 5 components",
+  "location": "file_106_energy_efficiency",
+  "description": "Contains comprehensive energy_efficiency information from 4 components",
   "category": "energy_efficiency",
   "summary": "Comprehensive energy_efficiency information",
   "all_components": [
-    "Energy Efficiency",
-    "Energy Star",
-    "Environmental Practices",
+    "Energy Efficiency Tips",
     "Energy-Efficient Solutions",
-    "Energy-Efficient Windows"
+    "Environmental Practices",
+    "Safety Protocols"
   ],
   "combined_data": {
-    "Environmental Practices": {
-      "component_name": "Environmental Practices",
+    "Energy Efficiency Tips": {
+      "component_name": "Energy Efficiency Tips",
       "all_extracted_data": [
         {
           "page_number": 1,
           "page_data": {
-            "component_name": "Environmental Practices",
-            "summary": "While there is no direct information on Environmental Practices, Oakville Windows and Doors Inc. does offer energy-efficient solutions and provides tips on energy efficiency.",
-            "detailed_information": "The company provides energy-efficient windows and doors, and offers tips on how to optimize energy efficiency. They also provide recommendations on how to preserve the durability and performance of windows and doors.",
+            "component_name": "Energy Efficiency Tips",
+            "summary": "Discover how to optimize energy efficiency with our high-quality products designed specifically for your needs.",
+            "detailed_information": "Our products are known for their durability, superior performance, and visual appeal. We provide a diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency.",
             "specific_data": {
-              "energy_efficient_solutions": "Yes",
-              "energy_efficiency_tips": "Yes",
-              "durability_and_performance_recommendations": "Yes"
+              "energy_efficiency_benefits": "Optimize energy efficiency, improve your home's beauty, and enhance its value.",
+              "product_features": "High-quality, energy-efficient solutions, durable, superior performance, and visual appeal.",
+              "expert_advice": "Paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency."
             },
-            "lists": [],
-            "related_text": "The company's energy-efficient solutions and tips on energy efficiency suggest a commitment to environmental practices. However, more specific information on their environmental policies and practices is not available."
+            "lists": [
+              "Transform Your Space Today!",
+              "Personalized Expert Advice",
+              "Professional Installation",
+              "Energy Efficiency Tips",
+              "Maintenance Advice",
+              "Our Simple Listing Process",
+              "Initial Consultation",
+              "Product Selection",
+              "Professional Installation",
+              "Customer Reviews",
+              "Recent Projects Showcase"
+            ],
+            "related_text": "Starting at $799/door\nContact for pricing\nStarting at $299/window\nStarting at $1,099\nContact for pricing\nOur customized consultations are designed to help you select the ideal products for your needs. Let our expertise guide you through every stage of your project.\nReceive expert guidance in choosing the perfect windows and doors for your home or business.\nsmooth installation from our experienced team.\nDiscover how to optimize energy efficiency with our high-quality products designed specifically for your needs.\nAccess recommendations advice on how to preserve the durability and performance of your windows and doors.\nExperience our streamlined approach to selecting and installing your window and door solutions with ease.\nDuring our initial consultation, we’ll discuss your goals and vision for the space to create personalized solutions tailored to your needs. Your ideas drive the project, and we’re committed to meeting every expectation—no matter the size. From start to finish, we’re here to support you every step of the way."
           }
         }
       ],
@@ -46,13 +57,13 @@
             "detailed_information": "Since 2012, Oakville Windows and Doors has focused on delivering energy-efficient windows and doors. Based in Oakville, the company serves homeowners and builders throughout the Greater Toronto Area, offering premium products that improve both style and functionality.",
             "specific_data": {
               "focus_on_energy_efficiency": "Since 2012",
-              "location": "Oakville, Greater Toronto Area",
-              "products": "Energy-efficient windows and doors",
-              "mission": "To provide superior products and outstanding service in the window and door industry"
+              "products_improve_style_and_functionality": true,
+              "serves_homeowners_and_builders": "Greater Toronto Area"
             },
             "lists": [
-              "Multiple industry awards",
-              "Several industry awards for high-quality products and outstanding customer service"
+              "Energy-efficient windows",
+              "Energy-efficient doors",
+              "Premium products"
             ],
             "related_text": "Oakville Windows and Doors has built a strong reputation for quality and trustworthiness over the years, proudly supporting many homeowners and builders in Oakville. Their ongoing commitment to excellence has been recognized with several industry awards, showcasing their promise to provide top-quality products and exceptional customer care."
           }
@@ -61,9 +72,69 @@
       "total_pages_contributing": 1,
       "first_discovered_in_page": 2,
       "last_updated_in_page": 2
+    },
+    "Environmental Practices": {
+      "component_name": "Environmental Practices",
+      "all_extracted_data": [
+        {
+          "page_number": 1,
+          "page_data": {
+            "component_name": "Environmental Practices",
+            "summary": "While there is no direct information on Environmental Practices, Oakville Windows and Doors Inc. does offer energy-efficient solutions and provides tips on energy efficiency.",
+            "detailed_information": "The company provides energy-efficient windows and doors, which can help reduce energy consumption and lower carbon emissions. They also offer maintenance advice to preserve the durability and performance of windows and doors.",
+            "specific_data": {
+              "energy_efficiency_tips": "The company provides energy efficiency tips, but no specific information is available.",
+              "maintenance_advice": "The company offers maintenance advice to preserve the durability and performance of windows and doors."
+            },
+            "lists": [],
+            "related_text": "The company's energy-efficient solutions and maintenance advice can contribute to a more environmentally friendly and sustainable approach to window and door installation and maintenance."
+          }
+        }
+      ],
+      "total_pages_contributing": 1,
+      "first_discovered_in_page": 1,
+      "last_updated_in_page": 1
+    },
+    "Safety Protocols": {
+      "component_name": "Safety Protocols",
+      "all_extracted_data": [
+        {
+          "page_number": 1,
+          "page_data": {
+            "component_name": "Safety Protocols",
+            "summary": "This section outlines the safety protocols in place at Oakville Windows and Doors Inc. to ensure a safe working environment for employees and customers.",
+            "detailed_information": "Our company prioritizes the safety and well-being of our employees, customers, and the general public. We have implemented various safety protocols to minimize risks and ensure a safe working environment.",
+            "specific_data": {
+              "Employee Safety": {
+                "Personal Protective Equipment (PPE)": "Employees are required to wear PPE such as hard hats, safety glasses, and gloves when working with power tools or in hazardous areas.",
+                "Training and Education": "Employees receive regular training and education on safety procedures, including emergency response plans and hazard recognition."
+              },
+              "Customer Safety": {
+                "Site Safety Inspections": "Our team conducts regular site safety inspections to identify potential hazards and ensure a safe working environment for customers.",
+                "Emergency Response Plan": "We have an emergency response plan in place in case of accidents or incidents, including procedures for first aid, fire evacuation, and emergency services."
+              },
+              "General Safety": {
+                "Regular Maintenance": "We perform regular maintenance on our equipment and vehicles to ensure they are in good working condition and minimize the risk of accidents.",
+                "Hazard Reporting": "Employees and customers are encouraged to report any hazards or incidents to our management team, who will investigate and take corrective action."
+              }
+            },
+            "lists": [
+              "Regular safety training and education for employees",
+              "Conducting regular site safety inspections",
+              "Implementing an emergency response plan",
+              "Providing personal protective equipment (PPE) for employees",
+              "Performing regular maintenance on equipment and vehicles"
+            ],
+            "related_text": "At Oakville Windows and Doors Inc., we are committed to providing a safe and healthy working environment for our employees and customers. We believe that safety is everyone's responsibility and we all play a role in preventing accidents and ensuring a safe working environment."
+          }
+        }
+      ],
+      "total_pages_contributing": 1,
+      "first_discovered_in_page": 1,
+      "last_updated_in_page": 1
     }
   },
-  "total_pages_analyzed": 2,
+  "total_pages_analyzed": 4,
   "pages_with_data": [
     1,
     2

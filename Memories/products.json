@@ -1,6 +1,6 @@
 {
   "name": "products.json",
-  "location": "file_072_products",
+  "location": "file_106_products",
   "description": "Contains comprehensive products information from 6 components",
   "category": "products",
   "summary": "Comprehensive products information",
@@ -20,8 +20,8 @@
           "page_number": 1,
           "page_data": {
             "component_name": "Products",
-            "summary": "A diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency.",
-            "detailed_information": "We offer a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties. Our products are known for their durability, superior performance, and visual appeal.",
+            "summary": "A comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties.",
+            "detailed_information": "Our products are known for their durability, superior performance, and visual appeal. We provide a diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency.",
             "specific_data": {
               "window_types": [
                 "Energy-Efficient Windows",
@@ -32,20 +32,33 @@
                 "Commercial Window & Door Solutions"
               ],
               "pricing": {
-                "door": "$799",
-                "window": "$299"
+                "entry_doors": "Starting at $799/door",
+                "windows": "Starting at $299/window"
               },
-              "customization": "Our customized consultations are designed to help you select the ideal products for your needs."
+              "customization": "We tailor our services to fit each customer's individual needs, ensuring you're completely satisfied with your final selection."
             },
             "lists": [
-              "Energy Efficiency Tips",
-              "Maintenance Advice",
-              "Our Simple Listing Process",
-              "Initial Consultation",
-              "Product Selection",
-              "Professional Installation"
+              "Energy-Efficient Windows",
+              "Stylish Entry Doors",
+              "Commercial Window & Door Solutions",
+              "Custom Patio Doors",
+              "Repair Services for Windows & Doors"
             ],
-            "related_text": "Starting at $799/door\nContact for pricing\nStarting at $299/window\nStarting at $1,099\nContact for pricing\nOur customized consultations are designed to help you select the ideal products for your needs. Let our expertise guide you through every stage of your project.\nReceive expert guidance in choosing the perfect windows and doors for your home or business.\nsmooth installation from our experienced team.\nDiscover how to optimize energy efficiency with our high-quality products designed specifically for your needs.\nAccess recommendations advice on how to preserve the durability and performance of your windows and doors.\nExperience our streamlined approach to selecting and installing your window and door solutions with ease."
+            "related_text": "Our customized consultations are designed to help you select the ideal products for your needs. Let our expertise guide you through every stage of your project.",
+            "product_features": [
+              "Durability",
+              "Superior Performance",
+              "Visual Appeal"
+            ],
+            "product_benefits": [
+              "Enhance your property's look",
+              "Improve energy efficiency",
+              "Customization options"
+            ],
+            "product_pricing": [
+              "Starting at $799/door",
+              "Starting at $299/window"
+            ]
           }
         },
         {
@@ -53,7 +66,7 @@
           "page_data": {
             "component_name": "Products",
             "summary": "Oakville Windows and Doors offers energy-efficient window and door solutions in Oakville, with a focus on premium products that improve both style and functionality.",
-            "detailed_information": "Since 2012, Oakville Windows and Doors has focused on delivering energy-efficient windows and doors. Based in Oakville, the company serves homeowners and builders throughout the Greater Toronto Area, offering premium products that improve both style and functionality.",
+            "detailed_information": "The company has focused on delivering energy-efficient windows and doors since 2012, serving homeowners and builders throughout the Greater Toronto Area. Their ongoing commitment to excellence has been recognized with several industry awards, showcasing their promise to provide top-quality products and exceptional customer care.",
             "specific_data": {
               "product_type": "Windows and Doors",
               "energy_efficiency": "Energy-efficient",
@@ -62,11 +75,10 @@
               "industry_awards": "Multiple awards in the home improvement industry"
             },
             "lists": [
-              "Window solutions",
-              "Door solutions",
-              "Energy-efficient products",
-              "Premium products",
-              "Home improvement industry awards"
+              "Energy-efficient windows",
+              "Energy-efficient doors",
+              "Premium windows",
+              "Premium doors"
             ],
             "related_text": "Oakville Windows and Doors has built a strong reputation for quality and trustworthiness over the years, proudly supporting many homeowners and builders in Oakville. Their ongoing commitment to excellence has been recognized with several industry awards, showcasing their promise to provide top-quality products and exceptional customer care."
           }
@@ -86,26 +98,23 @@
             "summary": "Oakville Windows and Doors Inc. provides a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties.",
             "detailed_information": "Our products are known for their durability, superior performance, and visual appeal. We offer a diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency.",
             "specific_data": {
-              "product_types": [
-                "Windows",
-                "Entry Doors",
-                "Patio Doors"
+              "window_types": [
+                "Energy-Efficient Windows",
+                "Custom Patio Doors"
               ],
-              "styles": [
-                "Classic",
-                "Modern"
+              "door_types": [
+                "Stylish Entry Doors",
+                "Commercial Window & Door Solutions"
               ],
-              "starting_prices": {
+              "pricing": {
                 "door": "$799",
                 "window": "$299"
               }
             },
             "lists": [
-              "Stylish Entry Doors",
-              "Commercial Window & Door Solutions",
-              "Energy-Efficient Windows",
-              "Custom Patio Doors",
-              "Repair Services for Windows & Doors"
+              "Professional Installation",
+              "Energy Efficiency Tips",
+              "Maintenance Advice"
             ],
             "related_text": "Our customized consultations are designed to help you select the ideal products for your needs. Let our expertise guide you through every stage of your project."
           }
@@ -121,12 +130,37 @@
         {
           "page_number": 1,
           "page_data": {
-            "component_name": "Tools",
-            "summary": "This component is currently empty, as no information related to 'Tools' was found in the provided website content.",
-            "detailed_information": "No detailed information is available for this component.",
-            "specific_data": {},
-            "lists": [],
-            "related_text": ""
+            "component_name": "Services and Products",
+            "summary": "Oakville Windows and Doors Inc. offers a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties.",
+            "detailed_information": "Our products are known for their durability, superior performance, and visual appeal. We provide a diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency.",
+            "specific_data": {
+              "window_types": [
+                "Energy-Efficient Windows",
+                "Custom Patio Doors"
+              ],
+              "door_types": [
+                "Stylish Entry Doors",
+                "Commercial Window & Door Solutions"
+              ],
+              "services": [
+                "Repair Services for Windows & Doors",
+                "Professional Installation"
+              ],
+              "pricing": {
+                "door": "$799",
+                "window": "$299",
+                "package": "$1,099"
+              }
+            },
+            "lists": [
+              "Our Simple Listing Process",
+              "Initial Consultation",
+              "Product Selection",
+              "Professional Installation",
+              "Customer Reviews",
+              "Recent Projects Showcase"
+            ],
+            "related_text": "We're proud to provide exceptional service and are excited to help you improve your home's beauty and energy efficiency. Our customized consultations are designed to help you select the ideal products for your needs."
           }
         }
       ],

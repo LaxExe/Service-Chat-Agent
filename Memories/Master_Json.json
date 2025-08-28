@@ -2,43 +2,43 @@
     "navigation": [
         {
             "name": "company_information.json",
-            "location": "file_072_company_information",
-            "description": "Contains comprehensive company_information information from 5 components"
+            "location": "file_106_company_information",
+            "description": "Contains comprehensive company_information information from 4 components"
         },
         {
             "name": "energy_efficiency.json",
-            "location": "file_072_energy_efficiency",
-            "description": "Contains comprehensive energy_efficiency information from 5 components"
+            "location": "file_106_energy_efficiency",
+            "description": "Contains comprehensive energy_efficiency information from 4 components"
         },
         {
             "name": "locations.json",
-            "location": "file_072_locations",
-            "description": "Contains comprehensive locations information from 7 components"
+            "location": "file_106_locations",
+            "description": "Contains comprehensive locations information from 6 components"
         },
         {
             "name": "pricing.json",
-            "location": "file_072_pricing",
+            "location": "file_106_pricing",
             "description": "Contains comprehensive pricing information from 6 components"
         },
         {
             "name": "products.json",
-            "location": "file_072_products",
+            "location": "file_106_products",
             "description": "Contains comprehensive products information from 6 components"
         },
         {
             "name": "reviews.json",
-            "location": "file_072_reviews",
-            "description": "Contains comprehensive reviews information from 6 components"
+            "location": "file_106_reviews",
+            "description": "Contains comprehensive reviews information from 4 components"
         },
         {
             "name": "services.json",
-            "location": "file_072_services",
-            "description": "Contains comprehensive services information from 10 components"
+            "location": "file_106_services",
+            "description": "Contains comprehensive services information from 6 components"
         },
         {
             "name": "warranty_support.json",
-            "location": "file_072_warranty_support",
-            "description": "Contains comprehensive warranty_support information from 6 components"
+            "location": "file_106_warranty_support",
+            "description": "Contains comprehensive warranty_support information from 5 components"
         }
     ]
 }

@@ -1,16 +1,14 @@
 {
   "name": "reviews.json",
-  "location": "file_072_reviews",
-  "description": "Contains comprehensive reviews information from 6 components",
+  "location": "file_106_reviews",
+  "description": "Contains comprehensive reviews information from 4 components",
   "category": "reviews",
   "summary": "Comprehensive reviews information",
   "all_components": [
     "Testimonials",
-    "Certifications",
-    "Licenses",
     "Awards",
-    "Customer Reviews",
-    "Recent Projects Showcase"
+    "Feedback",
+    "Customer Reviews"
   ],
   "combined_data": {
     "Testimonials": {
@@ -23,71 +21,36 @@
             "summary": "What Our Clients Say About Us",
             "detailed_information": "Explore our latest achievements and innovations in our Recent Projects Showcase, where we highlight our most cutting-edge work.",
             "specific_data": {
-              "heading": "What Our Clients Say About Us",
-              "related_text": "Explore our latest achievements and innovations in our Recent Projects Showcase, where we highlight our most cutting-edge work."
+              "section_name": "What Our Clients Say About Us",
+              "related_text": "Free in Home Estimate For Your Repair or Replacement - Call 289-813-9112"
             },
             "lists": [],
-            "related_text": "Free in Home Estimate For Your Repair or Replacement - Call 289-813-9112"
+            "related_text": "Recent Projects Showcase"
           }
-        }
-      ],
-      "total_pages_contributing": 1,
-      "first_discovered_in_page": 1,
-      "last_updated_in_page": 1
-    },
-    "Certifications": {
-      "component_name": "Certifications",
-      "all_extracted_data": [
+        },
         {
-          "page_number": 1,
+          "page_number": 2,
           "page_data": {
-            "component_name": "Expertise and Qualifications",
-            "summary": "Oakville Windows and Doors Inc. has been a trusted provider of high-quality, energy-efficient solutions since 2012.",
-            "detailed_information": "We offer a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties.",
+            "component_name": "Customer Satisfaction and Industry Recognition",
+            "summary": "Information related to Oakville Windows and Doors' reputation, customer satisfaction, and industry recognition.",
+            "detailed_information": "Oakville Windows and Doors has built a strong reputation for quality and trustworthiness over the years, proudly supporting many homeowners and builders in Oakville. Their ongoing commitment to excellence has been recognized with several industry awards, showcasing their promise to provide top-quality products and exceptional customer care.",
             "specific_data": {
-              "years_of_experience": "Since 2012",
-              "expertise": "High-quality, energy-efficient solutions",
-              "products": "Windows, entry doors, and patio doors"
+              "industry_awards": "Multiple awards in the home improvement industry",
+              "commitment_to_excellence": "Ongoing commitment to excellence",
+              "customer_care": "Exceptional customer care"
             },
             "lists": [
-              "Residential properties",
-              "Commercial properties"
+              "Quality and trustworthiness",
+              "Industry awards",
+              "Exceptional customer care"
             ],
-            "related_text": "Our products are known for their durability, superior performance, and visual appeal."
+            "related_text": "Oakville Windows and Doors has received multiple awards in the home improvement industry, demonstrating the company’s steadfast dedication to providing high-quality products and outstanding customer service."
           }
         }
       ],
-      "total_pages_contributing": 1,
+      "total_pages_contributing": 2,
       "first_discovered_in_page": 1,
-      "last_updated_in_page": 1
-    },
-    "Licenses": {
-      "component_name": "Licenses",
-      "all_extracted_data": [
-        {
-          "page_number": 1,
-          "page_data": {
-            "component_name": "Regulatory Compliance",
-            "summary": "Information related to regulatory compliance, licenses, and certifications.",
-            "detailed_information": "Oakville Windows and Doors Inc. is a trusted provider of high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas. They offer a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties.",
-            "specific_data": {
-              "company_name": "Oakville Windows and Doors Inc.",
-              "established_year": 2012,
-              "location": "Oakville and surrounding areas"
-            },
-            "lists": [
-              "Energy-Efficient Windows",
-              "Commercial Window & Door Solutions",
-              "Custom Patio Doors",
-              "Repair Services for Windows & Doors"
-            ],
-            "related_text": "The company provides a diverse selection of windows and doors, paired with expert advice to help customers find the ideal solutions for enhancing their property's look and energy efficiency. They offer a streamlined approach to selecting and installing window and door solutions with ease."
-          }
-        }
-      ],
-      "total_pages_contributing": 1,
-      "first_discovered_in_page": 1,
-      "last_updated_in_page": 1
+      "last_updated_in_page": 2
     },
     "Awards": {
       "component_name": "Awards",
@@ -95,27 +58,18 @@
         {
           "page_number": 1,
           "page_data": {
-            "component_name": "Awards",
-            "summary": "Oakville Windows and Doors Inc. has been a trusted provider of high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas.",
-            "detailed_information": "The company offers a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties. Their products are known for their durability, superior performance, and visual appeal.",
+            "component_name": "Awards and Recognition",
+            "summary": "This section includes information related to customer testimonials, recent projects, and company achievements.",
+            "detailed_information": "Oakville Windows and Doors has been a trusted provider of high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas since 2012.",
             "specific_data": {
-              "years_of_experience": "Since 2012",
-              "services": [
-                "Window and Door Services",
-                "Repair Services for Windows & Doors"
-              ],
-              "products": [
-                "Energy-Efficient Windows",
-                "Stylish Entry Doors",
-                "Custom Patio Doors"
-              ]
+              "company_history": "2012",
+              "location": "Oakville and surrounding areas"
             },
             "lists": [
               "What Our Clients Say About Us",
-              "Recent Projects Showcase",
-              "Free in Home Estimate For Your Repair or Replacement"
+              "Recent Projects Showcase"
             ],
-            "related_text": "The company provides exceptional service and is committed to helping customers improve their home's beauty and energy efficiency."
+            "related_text": "We're proud to provide exceptional service and are excited to help you improve your home's beauty and energy efficiency."
           }
         },
         {
@@ -127,12 +81,11 @@
             "specific_data": {
               "number_of_awards": "multiple",
               "industry": "home improvement",
-              "focus_areas": "high-quality products, outstanding customer service"
+              "awards_recognition": "excellence"
             },
             "lists": [
               "industry awards",
-              "multiple awards",
-              "home improvement industry"
+              "home improvement industry awards"
             ],
             "related_text": "The company's commitment to excellence has been recognized with several industry awards, showcasing their promise to provide top-quality products and exceptional customer care."
           }
@@ -152,8 +105,8 @@
             "summary": "What Our Clients Say About Us",
             "detailed_information": "Explore our latest achievements and innovations in our Recent Projects Showcase, where we highlight our most cutting-edge work.",
             "specific_data": {
-              "text": "What Our Clients Say About Us\nExplore our latest achievements and innovations in our Recent Projects Showcase, where we highlight our most cutting-edge work.",
-              "related_link": "Recent Projects Showcase"
+              "heading": "What Our Clients Say About Us",
+              "related_text": "Explore our latest achievements and innovations in our Recent Projects Showcase, where we highlight our most cutting-edge work."
             },
             "lists": [],
             "related_text": "Free in Home Estimate For Your Repair or Replacement - Call 289-813-9112"
@@ -163,37 +116,9 @@
       "total_pages_contributing": 1,
       "first_discovered_in_page": 1,
       "last_updated_in_page": 1
-    },
-    "Recent Projects Showcase": {
-      "component_name": "Recent Projects Showcase",
-      "all_extracted_data": [
-        {
-          "page_number": 1,
-          "page_data": {
-            "component_name": "Recent Projects Showcase",
-            "summary": "A showcase of Oakville Windows and Doors' most cutting-edge work, highlighting their latest achievements and innovations.",
-            "detailed_information": "The Recent Projects Showcase is a section of the website where Oakville Windows and Doors highlights their most impressive projects, demonstrating their expertise and commitment to delivering high-quality window and door solutions.",
-            "specific_data": {
-              "location": "Oakville and surrounding areas",
-              "products": "Windows, entry doors, and patio doors",
-              "services": "Installation, repair, and replacement services",
-              "goal": "To showcase the company's expertise and commitment to delivering high-quality window and door solutions"
-            },
-            "lists": [
-              "Explore our latest achievements and innovations",
-              "Discover how our team can help you improve your home's beauty and energy efficiency",
-              "Get started with your free in-home estimate today"
-            ],
-            "related_text": "Free in-home estimate for your repair or replacement - Call 289-813-9112"
-          }
-        }
-      ],
-      "total_pages_contributing": 1,
-      "first_discovered_in_page": 1,
-      "last_updated_in_page": 1
     }
   },
-  "total_pages_analyzed": 7,
+  "total_pages_analyzed": 5,
   "pages_with_data": [
     1,
     2

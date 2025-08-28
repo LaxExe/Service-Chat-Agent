@@ -1,15 +1,14 @@
 {
   "name": "company_information.json",
-  "location": "file_072_company_information",
-  "description": "Contains comprehensive company_information information from 5 components",
+  "location": "file_106_company_information",
+  "description": "Contains comprehensive company_information information from 4 components",
   "category": "company_information",
   "summary": "Comprehensive company_information information",
   "all_components": [
     "Company Info",
     "Company History",
-    "Mission Statement",
-    "Vision Statement",
-    "About"
+    "About",
+    "Our Story"
   ],
   "combined_data": {
     "Company Info": {
@@ -18,14 +17,83 @@
         {
           "page_number": 1,
           "page_data": {
-            "error": "JSON parsing failed",
-            "raw_response": "{\n  \"component_name\": \"Company Info\",\n  \"summary\": \"Company information, including logo, contact details, services offered, and company history.\",\n  \"detailed_information\": \"Oakville Windows And Doors Inc. is a trusted provider of high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas. We offer a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties.\",\n  \"specific_data\": {\n    \"company_name\": \"Oakville Windows And Doors Inc.\",\n    \"logo\": \"https://oakvillewindows.net/wp-content/uploads/2025/06/cropped-a_horizontal_logo_for_my_windows_and__14_-removebg-preview-211x78.png\",\n    \"contact_details\": {\n      \"phone_number\": \"289-813-9112\",\n      \"email\": \"null\" // Not found in the content\n    },\n    \"services_offered\": [\n      \"Stylish Entry Doors\",\n      \"Commercial Window & Door Solutions\",\n      \"Energy-Efficient Windows\",\n      \"Custom Patio Doors\",\n      \"Repair Services for Windows & Doors\"\n    ],\n    \"company_history\": \"Since 2012, Oakville Windows and Doors has been a trusted provider of high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas.\"\n  },\n  \"lists\": [\n    \"Initial Consultation\",\n    \"Product Selection\",\n    \"Professional Installation\"\n  ],\n  \"related_text\": \"We provide a diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency. Starting at $799/door, $299/window, and $1,099.\"\n}"
+            "component_name": "Company Info",
+            "summary": "Company information, including logo, contact details, services, products, and more.",
+            "detailed_information": "Oakville Windows And Doors Inc. is a trusted provider of high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas. We offer a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties.",
+            "specific_data": {
+              "company_name": "Oakville Windows And Doors Inc.",
+              "logo_url": "https://oakvillewindows.net/wp-content/uploads/2025/06/cropped-a_horizontal_logo_for_my_windows_and__14_-removebg-preview-211x78.png",
+              "contact_number": "289-813-9112",
+              "contact_email": "Not available",
+              "founded_year": "2012",
+              "location": "Oakville and surrounding areas"
+            },
+            "lists": [
+              "Stylish Entry Doors",
+              "Commercial Window & Door Solutions",
+              "Energy-Efficient Windows",
+              "Custom Patio Doors",
+              "Repair Services for Windows & Doors"
+            ],
+            "related_text": "We provide a diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency. Our customized consultations are designed to help you select the ideal products for your needs.",
+            "services": [
+              "Initial Consultation",
+              "Product Selection",
+              "Professional Installation"
+            ],
+            "products": [
+              "Windows",
+              "Entry Doors",
+              "Patio Doors"
+            ],
+            "pricing": {
+              "entry_doors": "$799",
+              "windows": "$299",
+              "custom_doors": "$1,099"
+            },
+            "testimonials": "What Our Clients Say About Us",
+            "projects": "Recent Projects Showcase"
+          }
+        },
+        {
+          "page_number": 2,
+          "page_data": {
+            "component_name": "Company Info",
+            "summary": "Overview of Oakville Windows and Doors Inc., including its history, mission, and achievements.",
+            "detailed_information": "Oakville Windows and Doors is a leading provider of window and door solutions in Oakville, with a focus on energy-efficient products. Since 2012, Oakville Windows and Doors has focused on delivering energy-efficient windows and doors. Based in Oakville, the company serves homeowners and builders throughout the Greater Toronto Area, offering premium products that improve both style and functionality.",
+            "specific_data": {
+              "company_name": "Oakville Windows and Doors Inc.",
+              "founder": "Dan Tremblay",
+              "year_established": "2012",
+              "location": "Oakville",
+              "region_served": "Greater Toronto Area",
+              "mission": "To provide superior products and outstanding service in the window and door industry."
+            },
+            "lists": [
+              "More Than 10 Years of Excellence",
+              "Multiple industry awards",
+              "Energy-efficient products",
+              "Premium products that improve both style and functionality"
+            ],
+            "related_text": "Oakville Windows and Doors has built a strong reputation for quality and trustworthiness over the years, proudly supporting many homeowners and builders in Oakville. Their ongoing commitment to excellence has been recognized with several industry awards, showcasing their promise to provide top-quality products and exceptional customer care.",
+            "contact_info": {
+              "phone_number": "289-813-9112",
+              "email": "Not available",
+              "address": "Not available"
+            },
+            "awards": [
+              "Multiple industry awards"
+            ],
+            "expertise": [
+              "Home construction",
+              "Renovation"
+            ]
           }
         }
       ],
-      "total_pages_contributing": 1,
+      "total_pages_contributing": 2,
       "first_discovered_in_page": 1,
-      "last_updated_in_page": 1
+      "last_updated_in_page": 2
     },
     "Company History": {
       "component_name": "Company History",
@@ -37,91 +105,18 @@
             "summary": "Since 2012, Oakville Windows and Doors has been a trusted provider of high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas.",
             "detailed_information": "We offer a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties. Our products are known for their durability, superior performance, and visual appeal.",
             "specific_data": {
-              "year_established": "2012",
+              "founding_year": "2012",
               "location": "Oakville and surrounding areas",
-              "products_offered": "Windows, entry doors, and patio doors",
-              "target_market": "Homeowners and businesses"
+              "services": "High-quality, energy-efficient solutions for homeowners and businesses"
             },
             "lists": [
-              "High-quality products",
-              "Energy-efficient solutions",
-              "Expertly crafted windows and doors",
-              "Durability",
-              "Superior performance",
-              "Visual appeal"
+              "Windows",
+              "Entry Doors",
+              "Patio Doors",
+              "Residential Properties",
+              "Commercial Properties"
             ],
             "related_text": "We're proud to provide exceptional service and are excited to help you improve your home's beauty and energy efficiency."
-          }
-        }
-      ],
-      "total_pages_contributing": 1,
-      "first_discovered_in_page": 1,
-      "last_updated_in_page": 1
-    },
-    "Mission Statement": {
-      "component_name": "Mission Statement",
-      "all_extracted_data": [
-        {
-          "page_number": 1,
-          "page_data": {
-            "component_name": "Mission Statement",
-            "summary": "Oakville Windows and Doors Inc. is a trusted provider of high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas.",
-            "detailed_information": "We offer a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties. Our products are known for their durability, superior performance, and visual appeal.",
-            "specific_data": {
-              "purpose": "To provide high-quality, energy-efficient solutions for homeowners and businesses",
-              "values": "Durability, superior performance, and visual appeal",
-              "goals": "To meet the needs of both residential and commercial properties"
-            },
-            "lists": [
-              "Expertly crafted windows",
-              "Entry doors",
-              "Patio doors"
-            ],
-            "related_text": "We're proud to provide exceptional service and are excited to help you improve your home's beauty and energy efficiency."
-          }
-        }
-      ],
-      "total_pages_contributing": 1,
-      "first_discovered_in_page": 1,
-      "last_updated_in_page": 1
-    },
-    "Vision Statement": {
-      "component_name": "Vision Statement",
-      "all_extracted_data": [
-        {
-          "page_number": 1,
-          "page_data": {
-            "component_name": "Company Mission and Values",
-            "summary": "Brief overview of Oakville Windows and Doors' mission and values",
-            "detailed_information": "We're proud to provide exceptional service and are excited to help you improve your home's beauty and energy efficiency.",
-            "specific_data": {
-              "mission": "To provide high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas.",
-              "values": "To deliver exceptional service, durability, and visual appeal in our products and services.",
-              "goals": "To help customers improve their home's beauty and energy efficiency, while providing a streamlined approach to selecting and installing window and door solutions."
-            },
-            "lists": [
-              "Providing Reliable Window and Door Services in Oakville",
-              "Learn About Oakville Windows and Doors",
-              "Explore Our Products",
-              "Stylish Entry Doors",
-              "Commercial Window & Door Solutions",
-              "Energy-Efficient Windows",
-              "Custom Patio Doors",
-              "Repair Services for Windows & Doors",
-              "Transform Your Space Today!",
-              "Personalized Expert Advice",
-              "We'll Help You Find the Perfect Fit",
-              "Professional Installation",
-              "Energy Efficiency Tips",
-              "Maintenance Advice",
-              "Our Simple Listing Process",
-              "Initial Consultation",
-              "Product Selection",
-              "Professional Installation",
-              "Customer Reviews",
-              "Recent Projects Showcase"
-            ],
-            "related_text": "Since 2012, Oakville Windows and Doors has been a trusted provider of high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas."
           }
         }
       ],
@@ -136,28 +131,28 @@
           "page_number": 2,
           "page_data": {
             "component_name": "About",
-            "summary": "Overview of Oakville Windows and Doors Inc.",
-            "detailed_information": "Oakville Windows and Doors is a leading provider of window and door solutions in Oakville, with a focus on energy-efficient products. Since 2012, Oakville Windows and Doors has focused on delivering energy-efficient windows and doors. Based in Oakville, the company serves homeowners and builders throughout the Greater Toronto Area, offering premium products that improve both style and functionality.",
+            "summary": "Overview of Oakville Windows and Doors Inc., a leading provider of window and door solutions in Oakville, with a focus on energy-efficient products.",
+            "detailed_information": "Oakville Windows and Doors is a leading provider of window and door solutions in Oakville, with a focus on energy-efficient products. Since 2012, Oakville Windows and Doors has focused on delivering energy-efficient windows and doors. Based in Oakville, the company serves homeowners and builders throughout the Greater Toronto Area, offering premium products that improve both style and functionality. Oakville Windows and Doors has built a strong reputation for quality and trustworthiness over the years, proudly supporting many homeowners and builders in Oakville. Their ongoing commitment to excellence has been recognized with several industry awards, showcasing their promise to provide top-quality products and exceptional customer care. Oakville Windows and Doors has received multiple awards in the home improvement industry, demonstrating the company’s steadfast dedication to providing high-quality products and outstanding customer service.",
             "specific_data": {
               "company_name": "Oakville Windows and Doors Inc.",
               "founder": "Dan Tremblay",
               "year_established": "2012",
               "location": "Oakville",
-              "region_served": "Greater Toronto Area",
-              "mission": "To provide superior products and outstanding service in the window and door industry"
+              "service_area": "Greater Toronto Area",
+              "mission": "To provide superior products and outstanding service in the window and door industry."
             },
             "lists": [
               "More Than 10 Years of Excellence",
               "Multiple industry awards",
               "Free in Home Estimate For Your Repair or Replacement"
             ],
-            "related_text": "Oakville Windows and Doors has built a strong reputation for quality and trustworthiness over the years, proudly supporting many homeowners and builders in Oakville. Their ongoing commitment to excellence has been recognized with several industry awards, showcasing their promise to provide top-quality products and exceptional customer care.",
+            "related_text": "Contact Us Today for Your Free Quote! Call: 289-813-9112",
             "awards": [
               "Multiple industry awards"
             ],
-            "contact_info": {
-              "phone_number": "289-813-9112",
-              "contact_person": "Dan Tremblay"
+            "founder_info": {
+              "name": "Dan Tremblay",
+              "expertise": "Home construction and renovation"
             }
           }
         }
@@ -167,7 +162,7 @@
       "last_updated_in_page": 2
     }
   },
-  "total_pages_analyzed": 5,
+  "total_pages_analyzed": 4,
   "pages_with_data": [
     1,
     2

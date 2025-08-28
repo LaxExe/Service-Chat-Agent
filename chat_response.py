@@ -32,6 +32,66 @@ def serialize_datetime(obj):
         return [serialize_datetime(item) for item in obj]
     return obj
 
+def create_requests(chat_history, update_data=None):
+    
+    # This function should create a folder with a JSON request file with the client name as the file name
+    # Two Modes; create or append
+
+    folder_path = os.path.join(os.getcwd(), "Requests")
+    file_path = os.path.join(folder_path, "request.json")
+
+    # Request Template
+    request_template = {
+        "Sender": None,
+        "is_a_request": True,
+        "client_name": None,
+        "management_name": None,
+        "project_title": None,
+        "service_description": None,
+        "budget": None,
+        "category": None,
+        "preferred_time": None,
+        "preferred_day": None,
+        "alternate_day": None,
+        "preferred_arrival_time": None,
+        "address": {
+            "unit_number": None,
+            "street_number": None,
+            "street_name": None,
+            "city": None,
+            "province": None,
+            "country": None,
+            "postal_code": None
+        }
+    }
+
+    # MODE 1: Create the JSON - triggered by a request initiation
+    if not os.path.exists(file_path):
+        os.makedirs(folder_path, exist_ok=True)
+        with open(file_path, "w") as f:
+            json.dump(request_template, f, indent=4)
+        print("Created request.json with default values")
+        return
+
+    # MODE 2: Append to the existing JSON
+    # Mode 2: APPEND / UPDATE (subsequent calls)
+    with open(file_path, "r") as f:
+        current_data = json.load(f)
+
+    # Update existing values if update_data is provided
+    if update_data:
+        for key, value in update_data.items():
+            if key in current_data:
+                current_data[key] = value
+            elif key in current_data["address"]:
+                current_data["address"][key] = value
+
+    # Save the updated data
+    with open(file_path, "w") as f:
+        json.dump(current_data, f, indent=4)
+
+    print("Updated request.json successfully")
+
 
 def find_requirment(chat_history, options):
     serialized_history = serialize_datetime(chat_history)
@@ -93,7 +153,7 @@ def find_requirment(chat_history, options):
                 Requirment_list = [Requirment_list]
         except:
             # Ultimate fallback
-            Requirment_list = ["navigation"]
+            Requirment_list = ["company_information"]
     
     print(f"Final requirement list: {Requirment_list}")
 
@@ -185,22 +245,65 @@ def find_requirment(chat_history, options):
 
 def create_message(phone_number, chat_history):
     try:
+        # EXTRACT LATEST MESSAGE
         print(f"Processing {len(chat_history.get('messages', []))} messages for {phone_number}")
         if chat_history.get('messages'):
             latest_msg = chat_history['messages'][-1]
             print(f"Latest message: {latest_msg.get('body', 'No body')}")
 
+        # OPEN MASTER JSON
         with open("memories/Master_Json.json", 'r', encoding='utf-8') as f:
             master_json = json.load(f)
         
-        ai_response = find_requirment(chat_history, master_json)
+        message_response = client.chat.completions.create(
+            model="Meta-Llama-3.1-8B-Instruct",
+            messages=[
+                {
+                    "role": "user",
+                    "content": f"""
+        You are a classifier that labels a customer message as either 'support' or 'request'.
+
+        User's message: {latest_msg.get('body', 'No body')}
+
+        Rules:
+        - Respond ONLY with 'support' or 'request'
+        - A 'request' means the user is **asking the business to do something** (e.g., repair, replacement, booking, installation, delivery).
+        - A 'support' means the user is **asking for information, clarification, or general help** (e.g., policies, hours, pricing, product details).
+        - If unsure, default to 'support'.
+
+        Do not explain. Return only one word.
+        """
+                }
+            ],
+            temperature=0,
+        )
+
+        identify_mode = message_response.choices[0].message.content.strip()
+        print("IDENTIFY MODE:", identify_mode)
+
+        # Once the Latest message has been identified, the workflow will examine if this message is entertaining a request
+        # If it is a request, it will use create_request() function to override find_requirements() - (which generates a response)
+
+        # Essentially it will toggle between the two modes of responding to the user. 
+
+        # MODE 1: REQUEST MODE
+        if identify_mode == "request":
+            ai_response = create_requests(chat_history)
+        
+        # MODE 2: SUPPORT MODE
+        elif identify_mode == "support":     
+            ai_response = find_requirment(chat_history, master_json)
+        
+        else:
+            identify_mode == "none"
         
         # Keep messages short for WhatsApp - people prefer quick responses
         max_length = 300  # Much shorter for better WhatsApp experience
+        """
         if len(ai_response) > max_length:
             ai_response = ai_response[:max_length] + "..."
             print(f"Message truncated to {max_length} characters")
-        
+        """
         if not phone_number.startswith('whatsapp:'):
             whatsapp_phone = f'whatsapp:{phone_number}'
         else:
@@ -208,7 +311,7 @@ def create_message(phone_number, chat_history):
         
         # Use the send_whatsapp_message function directly
         from chat_management import send_whatsapp_message
-        success, twilio_sid = send_whatsapp_message(whatsapp_phone, ai_response)
+        success, twilio_sid = send_whatsapp_message(whatsapp_phone, identify_mode)
         
         if success:
             print(f"AI message sent successfully to {phone_number}")

@@ -82,7 +82,6 @@ if __name__ == "__main__":
     flask_process = start_background_server()
 
 
-
     if NotAlreadySetUp == True:
         target_url = "https://oakvillewindows.net"
         result = setup(target_url)
@@ -96,20 +95,24 @@ if __name__ == "__main__":
                 latest_file = max(analysis_files)
                 print(f"Processing {latest_file} for memory creation...")
                 
+
                 output_dir = "Memories"  
                 memory_result = analyze_file_by_pages(latest_file, output_dir=output_dir)
                 
                 print(f"Memory creation complete! Packages saved to {output_dir}/")
                 print(f"Created packages: {list(memory_result.keys())}")
 
+
                 
 
             else:
                 print("No website analysis files found for memory creation")
-        
+
             create_master_json("Memories", "Master_Json.json")
         except Exception as e:
             print(f"Memory creation failed: {e}")
+    
+    
     else:
         print("WhatsApp bot is running. Messages will be handled via webhook.")
         try:

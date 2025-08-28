@@ -1,7 +1,7 @@
 {
   "name": "locations.json",
-  "location": "file_072_locations",
-  "description": "Contains comprehensive locations information from 7 components",
+  "location": "file_106_locations",
+  "description": "Contains comprehensive locations information from 6 components",
   "category": "locations",
   "summary": "Comprehensive locations information",
   "all_components": [
@@ -9,9 +9,8 @@
     "Offices",
     "Addresses",
     "Contact Info",
-    "Phone Number",
-    "Email",
-    "Address"
+    "Service Areas",
+    "Operating Hours"
   ],
   "combined_data": {
     "Locations": {
@@ -21,25 +20,44 @@
           "page_number": 1,
           "page_data": {
             "component_name": "Locations",
-            "summary": "Oakville Windows and Doors Inc. serves the Oakville area and surrounding regions.",
-            "detailed_information": "The company provides services to both residential and commercial properties in Oakville and the surrounding areas.",
+            "summary": "This component contains information about the locations served by Oakville Windows and Doors Inc.",
+            "detailed_information": "Oakville Windows and Doors Inc. serves the following locations:",
             "specific_data": {
-              "city": "Oakville",
-              "region": "Surrounding areas",
-              "service_areas": "Residential and commercial properties",
-              "starting_location": "Oakville"
+              "primary_location": "Oakville",
+              "surrounding_areas": "surrounding areas",
+              "served_regions": "residential and commercial properties"
             },
             "lists": [
               "Oakville",
-              "Surrounding areas"
+              "surrounding areas",
+              "residential properties",
+              "commercial properties"
             ],
-            "related_text": "The company has been a trusted provider of high-quality, energy-efficient solutions since 2012."
+            "related_text": "The company has been a trusted provider of high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas since 2012."
+          }
+        },
+        {
+          "page_number": 2,
+          "page_data": {
+            "component_name": "Locations",
+            "summary": "Locations related to Oakville Windows and Doors Inc.",
+            "detailed_information": "Oakville Windows and Doors is a leading provider of window and door solutions in Oakville, with a focus on energy-efficient products.",
+            "specific_data": {
+              "City": "Oakville",
+              "Region": "Greater Toronto Area",
+              "Country": "Canada"
+            },
+            "lists": [
+              "Oakville",
+              "Greater Toronto Area"
+            ],
+            "related_text": "Based in Oakville, the company serves homeowners and builders throughout the Greater Toronto Area, offering premium products that improve both style and functionality."
           }
         }
       ],
-      "total_pages_contributing": 1,
+      "total_pages_contributing": 2,
       "first_discovered_in_page": 1,
-      "last_updated_in_page": 1
+      "last_updated_in_page": 2
     },
     "Contact Info": {
       "component_name": "Contact Info",
@@ -48,113 +66,161 @@
           "page_number": 1,
           "page_data": {
             "component_name": "Contact Info",
-            "summary": "Contact information for Oakville Windows And Doors Inc., including phone number, email, and physical address.",
+            "summary": "Contact information for Oakville Windows And Doors Inc., including phone number, email, and address.",
             "detailed_information": "Contact Oakville Windows And Doors Inc. for your free quote or to learn more about our services.",
             "specific_data": {
               "phone_number": "289-813-9112",
               "email": "Not explicitly mentioned",
-              "physical_address": "Not explicitly mentioned",
+              "address": "Not explicitly mentioned",
               "opening_hours": "Not explicitly mentioned"
             },
             "lists": [
-              "Call Now",
               "Call: 289-813-9112",
-              "Free in Home Estimate For Your Repair or Replacement - Call ☎ 289-813-9112"
+              "Transform Your Space with Precision-Built Windows and Doors",
+              "Since 2012, Oakville Windows and Doors has been a trusted provider of high-quality, energy-efficient solutions for homeowners and businesses across Oakville and the surrounding areas."
             ],
-            "related_text": "Transform Your Space Today!\nPersonalized Expert Advice\nWe’ll Help You Find the Perfect Fit\nProfessional Installation\nEnergy Efficiency Tips\nMaintenance Advice\nOur Simple Listing Process\nInitial Consultation  🥇\nProduct Selection  🥈\nProfessional Installation 🥉"
+            "related_text": "Contact Us Today for Your Free Quote!",
+            "contact_methods": [
+              {
+                "method": "Phone",
+                "value": "289-813-9112"
+              },
+              {
+                "method": "Email",
+                "value": "Not explicitly mentioned"
+              },
+              {
+                "method": "Address",
+                "value": "Not explicitly mentioned"
+              }
+            ],
+            "social_media_links": [
+              {
+                "platform": "Not explicitly mentioned"
+              }
+            ],
+            "maps_link": "Not explicitly mentioned",
+            "contact_form": "Not explicitly mentioned"
+          }
+        },
+        {
+          "page_number": 2,
+          "page_data": {
+            "component_name": "Contact Info",
+            "summary": "Contact information for Oakville Windows and Doors, including phone number and call to action for a free quote.",
+            "detailed_information": "The contact information for Oakville Windows and Doors is prominently displayed on their website, making it easy for customers to get in touch. The company can be reached by phone or through a call to action for a free quote.",
+            "specific_data": {
+              "phone_number": "289-813-9112",
+              "call_to_action": "Contact Us Today for Your Free Quote!",
+              "contact_person": "Dan Tremblay"
+            },
+            "lists": [],
+            "related_text": "The contact information is displayed in a clear and concise manner, making it easy for customers to find and use. The company's commitment to customer service is evident through their emphasis on providing a free quote and exceptional customer care."
           }
         },
         {
           "page_number": 4,
           "page_data": {
-            "error": "JSON parsing failed",
-            "raw_response": "{\n  \"component_name\": \"Contact Info\",\n  \"summary\": \"Contact information for Oakville Windows And Doors Inc., including phone numbers, email address, and physical address.\",\n  \"detailed_information\": \"The contact information is provided to assist customers with inquiries, quotes, or advice. A free in-home estimate is also available for repair or replacement.\",\n  \"specific_data\": {\n    \"phone_number\": \"289-813-9112,\n    \"email_address\": \"[email protected]\",\n    \"physical_address\": \"1011 Upper Middle Rd E #448, Oakville, ON L6H 5Z9\"\n  },\n  \"lists\": [\n    \"Call: 289-813-9112\",\n    \"Phone: 289-813-9112\",\n    \"Email: [email protected]\",\n    \"Address: 1011 Upper Middle Rd E #448, Oakville, ON L6H 5Z9\",\n    \"Free in Home Estimate For Your Repair or Replacement - Call 289-813-9112\"\n  ],\n  \"related_text\": \"Get in Touch\\nReach Out Today!\\nContact Us Today for Your Free Quote!\\nFollow Us:\"\n}"
+            "component_name": "Contact Info",
+            "summary": "Contact information for Oakville Windows And Doors Inc., including phone numbers, email, address, and social media links.",
+            "detailed_information": "The contact information is provided to assist customers with inquiries, quotes, or advice. A free in-home estimate is also available for repair or replacement.",
+            "specific_data": {
+              "phone_number": {
+                "primary": "289-813-9112",
+                "secondary": "289-813-9112"
+              },
+              "email": "protected",
+              "address": "1011 Upper Middle Rd E #448, Oakville, ON L6H 5Z9"
+            },
+            "lists": [
+              "Get in Touch",
+              "Reach Out Today!",
+              "Contact Us Today for Your Free Quote!",
+              "Follow Us",
+              "Free in Home Estimate For Your Repair or Replacement - Call 289-813-9112"
+            ],
+            "related_text": "The contact information is available on the website, and customers can also call or email to get in touch with the company. A free in-home estimate is available for repair or replacement.",
+            "additional_links": [
+              "https://oakvillewindows.net/contact/"
+            ],
+            "contact_methods": [
+              "Call",
+              "Email",
+              "Address"
+            ],
+            "social_media_links": [
+              "Follow Us"
+            ]
           }
         }
       ],
-      "total_pages_contributing": 2,
+      "total_pages_contributing": 3,
       "first_discovered_in_page": 1,
       "last_updated_in_page": 4
     },
-    "Phone Number": {
-      "component_name": "Phone Number",
+    "Service Areas": {
+      "component_name": "Service Areas",
       "all_extracted_data": [
         {
-          "page_number": 4,
+          "page_number": 1,
           "page_data": {
-            "component_name": "Phone Number",
-            "summary": "Phone numbers associated with Oakville Windows And Doors Inc. for contact and inquiry purposes.",
-            "detailed_information": "The phone numbers provided are for calling and reaching out to the company for free quotes, inquiries, or advice.",
+            "component_name": "Service Areas",
+            "summary": "Oakville Windows and Doors Inc. provides a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties.",
+            "detailed_information": "Our products are known for their durability, superior performance, and visual appeal. We offer a diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency.",
             "specific_data": {
-              "phone_number": "289-813-9112",
-              "call_number": "289-813-9112",
-              "follow_us_number": "289-813-9112"
+              "residential_properties": "Windows and doors for homes",
+              "commercial_properties": "Windows and doors for businesses",
+              "product_categories": {
+                "windows": "Energy-Efficient Windows",
+                "entry_doors": "Stylish Entry Doors",
+                "patio_doors": "Custom Patio Doors"
+              },
+              "services": {
+                "repair_services": "Repair Services for Windows & Doors",
+                "installation_services": "Professional Installation"
+              }
             },
             "lists": [
-              "Call: 289-813-9112",
-              "Phone: 289-813-9112",
-              "Free in Home Estimate For Your Repair or Replacement - Call 289-813-9112"
+              "Residential Properties",
+              "Commercial Properties",
+              "Windows",
+              "Entry Doors",
+              "Patio Doors",
+              "Repair Services",
+              "Installation Services"
             ],
-            "related_text": "The phone numbers are also mentioned in the context of getting a free in-home estimate for repair or replacement."
+            "related_text": "We provide a diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency. Our products are known for their durability, superior performance, and visual appeal."
           }
         }
       ],
       "total_pages_contributing": 1,
-      "first_discovered_in_page": 4,
-      "last_updated_in_page": 4
+      "first_discovered_in_page": 1,
+      "last_updated_in_page": 1
     },
-    "Email": {
-      "component_name": "Email",
+    "Operating Hours": {
+      "component_name": "Operating Hours",
       "all_extracted_data": [
         {
-          "page_number": 4,
+          "page_number": 1,
           "page_data": {
-            "component_name": "Email",
-            "summary": "Contact information for Oakville Windows And Doors Inc., including an email address.",
-            "detailed_information": "The email address is protected, indicating that it may be a contact form or a private email address.",
-            "specific_data": {
-              "email_address": "[email protected]",
-              "email_protection": "The email address is protected, indicating that it may be a contact form or a private email address."
-            },
+            "component_name": "Operating Hours",
+            "summary": "No explicit information about operating hours is provided on the website.",
+            "detailed_information": "No detailed information about operating hours is available.",
+            "specific_data": {},
             "lists": [],
-            "related_text": "The email address is mentioned in the following context: 'Email: [email protected]' and 'Skip to content\n[email protected]'."
+            "related_text": "The website does not provide any information about operating hours, but it does mention a phone number for a free quote: 289-813-9112."
           }
         }
       ],
       "total_pages_contributing": 1,
-      "first_discovered_in_page": 4,
-      "last_updated_in_page": 4
-    },
-    "Address": {
-      "component_name": "Address",
-      "all_extracted_data": [
-        {
-          "page_number": 4,
-          "page_data": {
-            "component_name": "Address",
-            "summary": "The address of Oakville Windows And Doors Inc.",
-            "detailed_information": "The address is located at 1011 Upper Middle Rd E #448, Oakville, ON L6H 5Z9.",
-            "specific_data": {
-              "street_number": "1011",
-              "street_name": "Upper Middle Rd E",
-              "suite_number": "#448",
-              "city": "Oakville",
-              "province": "ON",
-              "postal_code": "L6H 5Z9"
-            },
-            "lists": [],
-            "related_text": "This address is also mentioned in the contact information section of the website."
-          }
-        }
-      ],
-      "total_pages_contributing": 1,
-      "first_discovered_in_page": 4,
-      "last_updated_in_page": 4
+      "first_discovered_in_page": 1,
+      "last_updated_in_page": 1
     }
   },
-  "total_pages_analyzed": 6,
+  "total_pages_analyzed": 7,
   "pages_with_data": [
     1,
+    2,
     4
   ]
 }

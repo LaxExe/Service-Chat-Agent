@@ -1,0 +1,23 @@
+{
+    "Sender": null,
+    "is_a_request": true,
+    "client_name": null,
+    "management_name": null,
+    "project_title": null,
+    "service_description": null,
+    "budget": null,
+    "category": null,
+    "preferred_time": null,
+    "preferred_day": null,
+    "alternate_day": null,
+    "preferred_arrival_time": null,
+    "address": {
+        "unit_number": null,
+        "street_number": null,
+        "street_name": null,
+        "city": null,
+        "province": null,
+        "country": null,
+        "postal_code": null
+    }
+}

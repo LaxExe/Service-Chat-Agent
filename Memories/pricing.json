@@ -1,6 +1,6 @@
 {
   "name": "pricing.json",
-  "location": "file_072_pricing",
+  "location": "file_106_pricing",
   "description": "Contains comprehensive pricing information from 6 components",
   "category": "pricing",
   "summary": "Comprehensive pricing information",
@@ -9,53 +9,86 @@
     "Costs",
     "Quotes",
     "Payment Plans",
-    "Financing",
-    "Insurance"
+    "Packages",
+    "Deals"
   ],
   "combined_data": {
-    "Financing": {
-      "component_name": "Financing",
+    "Pricing": {
+      "component_name": "Pricing",
       "all_extracted_data": [
         {
-          "page_number": 1,
+          "page_number": 2,
           "page_data": {
-            "component_name": "Financing",
-            "summary": "Oakville Windows and Doors Inc. offers financing options for customers to purchase their products. The company provides a simple listing process, initial consultation, product selection, and professional installation.",
-            "detailed_information": "The company offers financing options starting at $799/door and $299/window. The exact pricing is not specified, and customers are advised to contact the company for pricing. The company also provides a free in-home estimate for repair or replacement services.",
+            "component_name": "Pricing",
+            "summary": "No explicit pricing information is available, but the company offers a free quote and in-home estimate.",
+            "detailed_information": "The company provides energy-efficient products with a focus on quality and trustworthiness. They have received multiple industry awards, demonstrating their commitment to providing high-quality products and outstanding customer service.",
             "specific_data": {
-              "financing_options": "Starting at $799/door, $299/window",
-              "pricing": "Contact the company for pricing",
-              "free_estimate": "Free in-home estimate for repair or replacement services"
+              "free_quote": "Yes",
+              "in_home_estimate": "Yes",
+              "phone_number": "289-813-9112"
             },
-            "lists": [
-              "Simple listing process",
-              "Initial consultation",
-              "Product selection",
-              "Professional installation"
-            ],
-            "related_text": "The company's financing options are designed to help customers find the perfect fit for their needs. The company's products are known for their durability, superior performance, and visual appeal. The company's services are tailored to fit each customer's individual needs, ensuring they are completely satisfied with their final selection."
+            "lists": [],
+            "related_text": "The company's pricing structure is not explicitly mentioned, but they offer a free quote and in-home estimate. It is recommended to contact them directly for a personalized quote."
           }
         }
       ],
       "total_pages_contributing": 1,
-      "first_discovered_in_page": 1,
-      "last_updated_in_page": 1
+      "first_discovered_in_page": 2,
+      "last_updated_in_page": 2
     },
-    "Insurance": {
-      "component_name": "Insurance",
+    "Quotes": {
+      "component_name": "Quotes",
+      "all_extracted_data": [
+        {
+          "page_number": 4,
+          "page_data": {
+            "component_name": "Quotes",
+            "summary": "Contact information and quote requests for Oakville Windows And Doors Inc.",
+            "detailed_information": "The website provides contact information and encourages visitors to reach out for inquiries, quotes, or advice. A free quote is mentioned, and a phone number is provided for calls.",
+            "specific_data": {
+              "phone_number": "289-813-813-9112",
+              "email": "[email protected]",
+              "address": "1011 Upper Middle Rd E #448, Oakville, ON L6H 5Z9"
+            },
+            "lists": [
+              "Contact Us Today for Your Free Quote!",
+              "We’re here to assist you. Contact us for inquiries, quotes, or advice.",
+              "Free in Home Estimate For Your Repair or Replacement - Call 289-813-9112"
+            ],
+            "related_text": "The website also mentions a free in-home estimate for repair or replacement, and provides a phone number to call for more information."
+          }
+        }
+      ],
+      "total_pages_contributing": 1,
+      "first_discovered_in_page": 4,
+      "last_updated_in_page": 4
+    },
+    "Packages": {
+      "component_name": "Packages",
       "all_extracted_data": [
         {
           "page_number": 1,
           "page_data": {
-            "component_name": "Insurance",
-            "summary": "This component includes information related to energy efficiency, maintenance, and customer reviews, which could be relevant to insurance.",
-            "detailed_information": "Oakville Windows and Doors provides energy-efficient solutions for homeowners and businesses. Our products are designed to meet the needs of both residential and commercial properties. We offer a comprehensive selection of expertly crafted windows, entry doors, and patio doors.",
+            "component_name": "Packages",
+            "summary": "Oakville Windows and Doors offers a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties.",
+            "detailed_information": "Our products are known for their durability, superior performance, and visual appeal. We provide a diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency.",
             "specific_data": {
-              "energy_efficiency_tips": "Discover how to optimize energy efficiency with our high-quality products designed specifically for your needs.",
-              "maintenance_advice": "Access recommendations advice on how to preserve the durability and performance of your windows and doors.",
-              "customer_reviews": "What Our Clients Say About Us"
+              "window_prices": {
+                "starting_price": "$299/window",
+                "contact_for_pricing": true
+              },
+              "door_prices": {
+                "starting_price": "$799/door",
+                "contact_for_pricing": true
+              },
+              "package_prices": {
+                "starting_price": "$1,099",
+                "contact_for_pricing": true
+              }
             },
             "lists": [
+              "Stylish Entry Doors",
+              "Commercial Window & Door Solutions",
               "Energy-Efficient Windows",
               "Custom Patio Doors",
               "Repair Services for Windows & Doors"
@@ -67,10 +100,41 @@
       "total_pages_contributing": 1,
       "first_discovered_in_page": 1,
       "last_updated_in_page": 1
+    },
+    "Deals": {
+      "component_name": "Deals",
+      "all_extracted_data": [
+        {
+          "page_number": 1,
+          "page_data": {
+            "component_name": "Deals",
+            "summary": "Oakville Windows and Doors offers a variety of deals on their products and services, including starting prices for windows and doors.",
+            "detailed_information": "The company provides a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties. Their products are known for their durability, superior performance, and visual appeal.",
+            "specific_data": {
+              "window_price": "Starting at $299/window",
+              "door_price": "Starting at $799/door",
+              "customized_consultation": "Our customized consultations are designed to help you select the ideal products for your needs."
+            },
+            "lists": [
+              "Energy-Efficient Windows",
+              "Stylish Entry Doors",
+              "Commercial Window & Door Solutions",
+              "Custom Patio Doors",
+              "Repair Services for Windows & Doors"
+            ],
+            "related_text": "The company offers a free in-home estimate for repair or replacement, and their products are designed to optimize energy efficiency and preserve durability and performance."
+          }
+        }
+      ],
+      "total_pages_contributing": 1,
+      "first_discovered_in_page": 1,
+      "last_updated_in_page": 1
     }
   },
-  "total_pages_analyzed": 2,
+  "total_pages_analyzed": 4,
   "pages_with_data": [
-    1
+    1,
+    2,
+    4
   ]
 }
