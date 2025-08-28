@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 import requests
 import json
 from datetime import datetime
-
+from chat_management import send_whatsapp_message, create_chat_summary
 load_dotenv()
 import os
 
@@ -31,6 +31,7 @@ def serialize_datetime(obj):
     elif isinstance(obj, list):
         return [serialize_datetime(item) for item in obj]
     return obj
+
 
 
 def find_requirment(chat_history, options):
@@ -206,8 +207,10 @@ def create_message(phone_number, chat_history):
         else:
             whatsapp_phone = phone_number
         
+
+        create_chat_summary(phone_number, chat_history)
+
         # Use the send_whatsapp_message function directly
-        from chat_management import send_whatsapp_message
         success, twilio_sid = send_whatsapp_message(whatsapp_phone, ai_response)
         
         if success:

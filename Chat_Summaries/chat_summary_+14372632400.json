@@ -1,0 +1,32 @@
+{
+    "phone_number": "+14372632400",
+    "total_messages": 26,
+    "conversation_title": "Customer Complaint",
+    "chat_summary": "The customer expressed frustration regarding a blue solar panel not matching the color of their house. The service provider offered a resolution.",
+    "conversation_details": {
+        "sentiment": "negative",
+        "main_topic": "product quality",
+        "is_complaint": true,
+        "resolution_status": "resolved",
+        "customer_satisfaction_guess": "neutral",
+        "keywords": [
+            "solar panel",
+            "color",
+            "quality"
+        ]
+    },
+    "context": {
+        "first_messages": [
+            "Hey",
+            "What is your website",
+            "Where can I reach you guys",
+            "Can I get a free quote",
+            "Do you guys have hours of operations?"
+        ]
+    },
+    "stats": {
+        "messages_sent_by_customer": 26,
+        "messages_sent_by_agent": 0
+    },
+    "last_message_time": "2025-08-28 17:19:30"
+}

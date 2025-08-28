@@ -149,6 +149,7 @@ def webhook():
    from_number = data.get("From", "")
    message_sid = data.get("MessageSid", "")
    
+   
    if message_already_processed(message_sid):
        print(f"Message already processed: {message_sid}")
        return jsonify({"status": "already_processed", "message_sid": message_sid}), 200
