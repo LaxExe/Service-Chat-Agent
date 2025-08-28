@@ -48,23 +48,20 @@ def find_requirment(chat_history, options):
         model="Meta-Llama-3.1-8B-Instruct",
         messages=[
             {
-                "role": "system", 
-                "content": "You select files based on customer questions. Return ONLY a Python list of 1-3 relevant file names."
-            },
-            {
                 "role": "user",
                 "content": f"""Customer's latest message: "{serialized_history['messages'][-1]['body'] if serialized_history.get('messages') else 'No message'}"
 
-Available files: {list(options.keys()) if isinstance(options, dict) else options}
+                    Available files: {options_str}
 
-Select files based on the customer's question:
-- For company name/info: ["company_information"]  
-- For pricing/cost questions: ["pricing", "products"]
-- For hours/location: ["locations"]
-- For products/services: ["products", "services"]
-- For technical/warranty: ["warranty_support", "guides"]
+                    Select files based on the customer's question:
 
-Return ONLY the list like: ["file1", "file2"]"""
+                    Return ONLY the list likethis with file names without the .json extension, find the clossest files from the original list that can help the user out, make sure to match exactly the file names from the list of available files:
+
+                    provide no further explanation on why you selected the files, just return the list with the closest files that can be used to help the user out(do not provide navigation).
+
+                    Sample Output: ["company_information", "services"]
+                    """
+
             }
         ]
     )
@@ -172,9 +169,9 @@ Return ONLY the list like: ["file1", "file2"]"""
                     "role": "user",
                     "content": f"""Customer asked: "{serialized_history['messages'][-1]['body'] if serialized_history.get('messages') else 'No message'}"
 
-Company info: {data_to_use_str}
+                        Company info: {data_to_use_str}
 
-Give a SHORT, direct answer (1-3 sentences max). Be friendly but concise."""
+                        Give a SHORT, direct answer (1-3 sentences max). Be friendly but concise."""
                 }
             ]
         )

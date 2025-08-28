@@ -81,7 +81,6 @@ NotAlreadySetUp = False
 if __name__ == "__main__":
     flask_process = start_background_server()
 
-    create_master_json("Memories", "Master_Json.json")
 
 
     if NotAlreadySetUp == True:
@@ -107,6 +106,8 @@ if __name__ == "__main__":
 
             else:
                 print("No website analysis files found for memory creation")
+        
+            create_master_json("Memories", "Master_Json.json")
         except Exception as e:
             print(f"Memory creation failed: {e}")
     else:

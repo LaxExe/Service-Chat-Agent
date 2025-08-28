@@ -1,0 +1,71 @@
+{
+  "name": "energy_efficiency.json",
+  "location": "file_072_energy_efficiency",
+  "description": "Contains comprehensive energy_efficiency information from 5 components",
+  "category": "energy_efficiency",
+  "summary": "Comprehensive energy_efficiency information",
+  "all_components": [
+    "Energy Efficiency",
+    "Energy Star",
+    "Environmental Practices",
+    "Energy-Efficient Solutions",
+    "Energy-Efficient Windows"
+  ],
+  "combined_data": {
+    "Environmental Practices": {
+      "component_name": "Environmental Practices",
+      "all_extracted_data": [
+        {
+          "page_number": 1,
+          "page_data": {
+            "component_name": "Environmental Practices",
+            "summary": "While there is no direct information on Environmental Practices, Oakville Windows and Doors Inc. does offer energy-efficient solutions and provides tips on energy efficiency.",
+            "detailed_information": "The company provides energy-efficient windows and doors, and offers tips on how to optimize energy efficiency. They also provide recommendations on how to preserve the durability and performance of windows and doors.",
+            "specific_data": {
+              "energy_efficient_solutions": "Yes",
+              "energy_efficiency_tips": "Yes",
+              "durability_and_performance_recommendations": "Yes"
+            },
+            "lists": [],
+            "related_text": "The company's energy-efficient solutions and tips on energy efficiency suggest a commitment to environmental practices. However, more specific information on their environmental policies and practices is not available."
+          }
+        }
+      ],
+      "total_pages_contributing": 1,
+      "first_discovered_in_page": 1,
+      "last_updated_in_page": 1
+    },
+    "Energy-Efficient Solutions": {
+      "component_name": "Energy-Efficient Solutions",
+      "all_extracted_data": [
+        {
+          "page_number": 2,
+          "page_data": {
+            "component_name": "Energy-Efficient Solutions",
+            "summary": "Oakville Windows and Doors focuses on delivering energy-efficient windows and doors, improving both style and functionality.",
+            "detailed_information": "Since 2012, Oakville Windows and Doors has focused on delivering energy-efficient windows and doors. Based in Oakville, the company serves homeowners and builders throughout the Greater Toronto Area, offering premium products that improve both style and functionality.",
+            "specific_data": {
+              "focus_on_energy_efficiency": "Since 2012",
+              "location": "Oakville, Greater Toronto Area",
+              "products": "Energy-efficient windows and doors",
+              "mission": "To provide superior products and outstanding service in the window and door industry"
+            },
+            "lists": [
+              "Multiple industry awards",
+              "Several industry awards for high-quality products and outstanding customer service"
+            ],
+            "related_text": "Oakville Windows and Doors has built a strong reputation for quality and trustworthiness over the years, proudly supporting many homeowners and builders in Oakville. Their ongoing commitment to excellence has been recognized with several industry awards, showcasing their promise to provide top-quality products and exceptional customer care."
+          }
+        }
+      ],
+      "total_pages_contributing": 1,
+      "first_discovered_in_page": 2,
+      "last_updated_in_page": 2
+    }
+  },
+  "total_pages_analyzed": 2,
+  "pages_with_data": [
+    1,
+    2
+  ]
+}

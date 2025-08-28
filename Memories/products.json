@@ -1,0 +1,143 @@
+{
+  "name": "products.json",
+  "location": "file_072_products",
+  "description": "Contains comprehensive products information from 6 components",
+  "category": "products",
+  "summary": "Comprehensive products information",
+  "all_components": [
+    "Products",
+    "Equipment",
+    "Tools",
+    "Windows",
+    "Doors",
+    "Revocell"
+  ],
+  "combined_data": {
+    "Products": {
+      "component_name": "Products",
+      "all_extracted_data": [
+        {
+          "page_number": 1,
+          "page_data": {
+            "component_name": "Products",
+            "summary": "A diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency.",
+            "detailed_information": "We offer a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties. Our products are known for their durability, superior performance, and visual appeal.",
+            "specific_data": {
+              "window_types": [
+                "Energy-Efficient Windows",
+                "Custom Patio Doors"
+              ],
+              "door_types": [
+                "Stylish Entry Doors",
+                "Commercial Window & Door Solutions"
+              ],
+              "pricing": {
+                "door": "$799",
+                "window": "$299"
+              },
+              "customization": "Our customized consultations are designed to help you select the ideal products for your needs."
+            },
+            "lists": [
+              "Energy Efficiency Tips",
+              "Maintenance Advice",
+              "Our Simple Listing Process",
+              "Initial Consultation",
+              "Product Selection",
+              "Professional Installation"
+            ],
+            "related_text": "Starting at $799/door\nContact for pricing\nStarting at $299/window\nStarting at $1,099\nContact for pricing\nOur customized consultations are designed to help you select the ideal products for your needs. Let our expertise guide you through every stage of your project.\nReceive expert guidance in choosing the perfect windows and doors for your home or business.\nsmooth installation from our experienced team.\nDiscover how to optimize energy efficiency with our high-quality products designed specifically for your needs.\nAccess recommendations advice on how to preserve the durability and performance of your windows and doors.\nExperience our streamlined approach to selecting and installing your window and door solutions with ease."
+          }
+        },
+        {
+          "page_number": 2,
+          "page_data": {
+            "component_name": "Products",
+            "summary": "Oakville Windows and Doors offers energy-efficient window and door solutions in Oakville, with a focus on premium products that improve both style and functionality.",
+            "detailed_information": "Since 2012, Oakville Windows and Doors has focused on delivering energy-efficient windows and doors. Based in Oakville, the company serves homeowners and builders throughout the Greater Toronto Area, offering premium products that improve both style and functionality.",
+            "specific_data": {
+              "product_type": "Windows and Doors",
+              "energy_efficiency": "Energy-efficient",
+              "style": "Premium",
+              "functionality": "Improves both style and functionality",
+              "industry_awards": "Multiple awards in the home improvement industry"
+            },
+            "lists": [
+              "Window solutions",
+              "Door solutions",
+              "Energy-efficient products",
+              "Premium products",
+              "Home improvement industry awards"
+            ],
+            "related_text": "Oakville Windows and Doors has built a strong reputation for quality and trustworthiness over the years, proudly supporting many homeowners and builders in Oakville. Their ongoing commitment to excellence has been recognized with several industry awards, showcasing their promise to provide top-quality products and exceptional customer care."
+          }
+        }
+      ],
+      "total_pages_contributing": 2,
+      "first_discovered_in_page": 1,
+      "last_updated_in_page": 2
+    },
+    "Equipment": {
+      "component_name": "Equipment",
+      "all_extracted_data": [
+        {
+          "page_number": 1,
+          "page_data": {
+            "component_name": "Equipment",
+            "summary": "Oakville Windows and Doors Inc. provides a comprehensive selection of expertly crafted windows, entry doors, and patio doors designed to meet the needs of both residential and commercial properties.",
+            "detailed_information": "Our products are known for their durability, superior performance, and visual appeal. We offer a diverse selection of windows and doors, paired with expert advice to help you find the ideal solutions for enhancing your property's look and energy efficiency.",
+            "specific_data": {
+              "product_types": [
+                "Windows",
+                "Entry Doors",
+                "Patio Doors"
+              ],
+              "styles": [
+                "Classic",
+                "Modern"
+              ],
+              "starting_prices": {
+                "door": "$799",
+                "window": "$299"
+              }
+            },
+            "lists": [
+              "Stylish Entry Doors",
+              "Commercial Window & Door Solutions",
+              "Energy-Efficient Windows",
+              "Custom Patio Doors",
+              "Repair Services for Windows & Doors"
+            ],
+            "related_text": "Our customized consultations are designed to help you select the ideal products for your needs. Let our expertise guide you through every stage of your project."
+          }
+        }
+      ],
+      "total_pages_contributing": 1,
+      "first_discovered_in_page": 1,
+      "last_updated_in_page": 1
+    },
+    "Tools": {
+      "component_name": "Tools",
+      "all_extracted_data": [
+        {
+          "page_number": 1,
+          "page_data": {
+            "component_name": "Tools",
+            "summary": "This component is currently empty, as no information related to 'Tools' was found in the provided website content.",
+            "detailed_information": "No detailed information is available for this component.",
+            "specific_data": {},
+            "lists": [],
+            "related_text": ""
+          }
+        }
+      ],
+      "total_pages_contributing": 1,
+      "first_discovered_in_page": 1,
+      "last_updated_in_page": 1
+    }
+  },
+  "total_pages_analyzed": 4,
+  "pages_with_data": [
+    1,
+    2
+  ]
+}
